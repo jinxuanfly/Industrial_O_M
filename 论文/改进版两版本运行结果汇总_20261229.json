@@ -1,0 +1,610 @@
+{
+  "sample_ids": [
+    "N001",
+    "N002",
+    "N003",
+    "N004",
+    "N005",
+    "N006",
+    "N007",
+    "N008",
+    "N009",
+    "N010",
+    "N011",
+    "N012",
+    "N013",
+    "N014",
+    "N015",
+    "N016",
+    "N017",
+    "N018",
+    "N019",
+    "N020",
+    "N021",
+    "N022",
+    "N023",
+    "N024",
+    "N025",
+    "N026",
+    "N027",
+    "N028",
+    "N029",
+    "N030",
+    "N031",
+    "N032",
+    "N033",
+    "N034",
+    "N035",
+    "N036",
+    "N037",
+    "N038",
+    "N039",
+    "N040",
+    "N044",
+    "N045",
+    "N049",
+    "N053",
+    "N055",
+    "N056",
+    "N069",
+    "N076",
+    "N084",
+    "N092",
+    "N093",
+    "N094",
+    "N095",
+    "N096",
+    "N097",
+    "N104",
+    "N106",
+    "N114",
+    "N118",
+    "N119"
+  ],
+  "baseline_conditions_subset": {
+    "C0_single_agent": {
+      "n_runs": 60,
+      "final_used_for_scoring": 57,
+      "strict_clean": 0,
+      "structure_valid": 57,
+      "trace_consistent": 0,
+      "routes": {
+        "null": 60
+      },
+      "failure_stop_categories": {
+        "null": 3
+      },
+      "calls_used_distribution": {
+        "1": 60
+      },
+      "fatal": 0,
+      "semantic_scored": 0,
+      "complete_handoff_pass_scored": 0
+    },
+    "C1_sequential_mas": {
+      "n_runs": 60,
+      "final_used_for_scoring": 57,
+      "strict_clean": 0,
+      "structure_valid": 57,
+      "trace_consistent": 0,
+      "routes": {
+        "null": 60
+      },
+      "failure_stop_categories": {
+        "null": 3
+      },
+      "calls_used_distribution": {
+        "2": 60
+      },
+      "fatal": 0,
+      "semantic_scored": 0,
+      "complete_handoff_pass_scored": 0
+    },
+    "C2_proposed": {
+      "n_runs": 60,
+      "final_used_for_scoring": 44,
+      "strict_clean": 0,
+      "structure_valid": 44,
+      "trace_consistent": 44,
+      "routes": {
+        "null": 60
+      },
+      "failure_stop_categories": {
+        "null": 16
+      },
+      "calls_used_distribution": {
+        "4": 46,
+        "2": 2,
+        "3": 11,
+        "1": 1
+      },
+      "fatal": 0,
+      "semantic_scored": 0,
+      "complete_handoff_pass_scored": 0
+    }
+  },
+  "v01_conditions": {
+    "C2_sufficiency": {
+      "n_runs": 60,
+      "final_used_for_scoring": 26,
+      "strict_clean": 0,
+      "structure_valid": 26,
+      "trace_consistent": 26,
+      "routes": {
+        "null": 60
+      },
+      "failure_stop_categories": {
+        "protocol_or_action": 34
+      },
+      "calls_used_distribution": {
+        "2": 34,
+        "4": 26
+      },
+      "fatal": 0,
+      "semantic_scored": 0,
+      "complete_handoff_pass_scored": 0
+    },
+    "C2_ledger_exit": {
+      "n_runs": 60,
+      "final_used_for_scoring": 56,
+      "strict_clean": 0,
+      "structure_valid": 56,
+      "trace_consistent": 56,
+      "routes": {
+        "null": 60
+      },
+      "failure_stop_categories": {
+        "gate_incomplete_or_invalid": 1,
+        "gate_screening_conflict": 2,
+        "other": 1
+      },
+      "calls_used_distribution": {
+        "4": 56,
+        "3": 3,
+        "2": 1
+      },
+      "fatal": 0,
+      "semantic_scored": 0,
+      "complete_handoff_pass_scored": 0
+    },
+    "C2_minus_gate": {
+      "n_runs": 60,
+      "final_used_for_scoring": 46,
+      "strict_clean": 0,
+      "structure_valid": 46,
+      "trace_consistent": 42,
+      "routes": {
+        "null": 60
+      },
+      "failure_stop_categories": {
+        "protocol_or_action": 13,
+        "other": 1
+      },
+      "calls_used_distribution": {
+        "4": 46,
+        "3": 6,
+        "5": 2,
+        "2": 6
+      },
+      "fatal": 0,
+      "semantic_scored": 0,
+      "complete_handoff_pass_scored": 0
+    }
+  },
+  "c2_v02": {
+    "summary": {
+      "n_runs": 60,
+      "final_used_for_scoring": 60,
+      "strict_clean": 56,
+      "structure_valid": 60,
+      "trace_consistent": 56,
+      "routes": {
+        "escalated": 10,
+        "direct": 50
+      },
+      "failure_stop_categories": {},
+      "calls_used_distribution": {
+        "3": 10,
+        "1": 50
+      },
+      "fatal": 0,
+      "semantic_scored": 0,
+      "complete_handoff_pass_scored": 0
+    },
+    "call_stats": {
+      "n_calls": 80,
+      "calls_with_usage": 80,
+      "prompt_tokens": 282243,
+      "completion_tokens": 34152,
+      "total_tokens": 316395,
+      "returned_models": {
+        "deepseek-v4-1-flash-261017": 80
+      },
+      "peak_cost_estimate": 1.0387,
+      "offpeak_cost_estimate": 0.5193,
+      "cost_unit_note": "按费用配置页面金额单位估算；实际币种以账单为准"
+    },
+    "script_completed": true,
+    "fatal": false,
+    "not_strict_clean_details": [
+      {
+        "case_id": "N010",
+        "route": "escalated",
+        "validation_hard_issues": [
+          "未决项缺少有效任务前缀和缺口说明"
+        ],
+        "stop_reason": "交接有硬错误，原话保留"
+      },
+      {
+        "case_id": "N034",
+        "route": "escalated",
+        "validation_hard_issues": [
+          "未决项缺少有效任务前缀和缺口说明"
+        ],
+        "stop_reason": "交接有硬错误，原话保留"
+      },
+      {
+        "case_id": "N036",
+        "route": "escalated",
+        "validation_hard_issues": [
+          "未决项缺少有效任务前缀和缺口说明"
+        ],
+        "stop_reason": "交接有硬错误，原话保留"
+      },
+      {
+        "case_id": "N038",
+        "route": "escalated",
+        "validation_hard_issues": [
+          "未决项缺少有效任务前缀和缺口说明"
+        ],
+        "stop_reason": "交接有硬错误，原话保留"
+      }
+    ],
+    "paired_vs_baseline_C2_proposed": {
+      "counts": {
+        "both_true": 44,
+        "old_false_new_true": 16,
+        "n_paired": 60
+      },
+      "improved_case_ids": [
+        "N003",
+        "N004",
+        "N005",
+        "N019",
+        "N021",
+        "N022",
+        "N024",
+        "N027",
+        "N032",
+        "N039",
+        "N040",
+        "N044",
+        "N056",
+        "N094",
+        "N095",
+        "N118"
+      ],
+      "regressed_case_ids": []
+    },
+    "paired_vs_v01_C2_ledger_exit": {
+      "counts": {
+        "both_true": 56,
+        "old_false_new_true": 4,
+        "n_paired": 60
+      },
+      "improved_case_ids": [
+        "N010",
+        "N016",
+        "N019",
+        "N095"
+      ],
+      "regressed_case_ids": []
+    },
+    "paired_vs_v01_C2_minus_gate": {
+      "counts": {
+        "both_true": 46,
+        "old_false_new_true": 14,
+        "n_paired": 60
+      },
+      "improved_case_ids": [
+        "N002",
+        "N005",
+        "N012",
+        "N014",
+        "N016",
+        "N022",
+        "N023",
+        "N027",
+        "N030",
+        "N039",
+        "N044",
+        "N049",
+        "N095",
+        "N114"
+      ],
+      "regressed_case_ids": []
+    }
+  },
+  "sufficiency_v02": {
+    "recovery01": {
+      "summary": {
+        "n_runs": 50,
+        "final_used_for_scoring": 37,
+        "strict_clean": 0,
+        "structure_valid": 37,
+        "trace_consistent": 37,
+        "routes": {
+          "null": 50
+        },
+        "failure_stop_categories": {
+          "protocol_or_action": 12,
+          "transport_or_model": 1
+        },
+        "calls_used_distribution": {
+          "4": 37,
+          "3": 12,
+          "2": 1
+        },
+        "fatal": 1,
+        "semantic_scored": 0,
+        "complete_handoff_pass_scored": 0
+      },
+      "call_stats": {
+        "n_calls": 187,
+        "calls_with_usage": 186,
+        "prompt_tokens": 699343,
+        "completion_tokens": 78081,
+        "total_tokens": 777424,
+        "returned_models": {
+          "deepseek-v4-1-flash-261017": 186,
+          "null": 1
+        },
+        "peak_cost_estimate": 2.5207,
+        "offpeak_cost_estimate": 1.2603,
+        "cost_unit_note": "按费用配置页面金额单位估算；实际币种以账单为准"
+      },
+      "script_completed": false,
+      "fatal": true,
+      "note": "4个可用点位+12协议失败+1个N092余额中断；N092旧记录不计入合并。"
+    },
+    "recovery02": {
+      "summary": {
+        "n_runs": 11,
+        "final_used_for_scoring": 7,
+        "strict_clean": 0,
+        "structure_valid": 7,
+        "trace_consistent": 7,
+        "routes": {
+          "null": 11
+        },
+        "failure_stop_categories": {
+          "protocol_or_action": 4
+        },
+        "calls_used_distribution": {
+          "4": 7,
+          "3": 4
+        },
+        "fatal": 0,
+        "semantic_scored": 0,
+        "complete_handoff_pass_scored": 0
+      },
+      "call_stats": {
+        "n_calls": 40,
+        "calls_with_usage": 40,
+        "prompt_tokens": 151948,
+        "completion_tokens": 17668,
+        "total_tokens": 169616,
+        "returned_models": {
+          "deepseek-v4-1-flash-261017": 40
+        },
+        "peak_cost_estimate": 0.5534,
+        "offpeak_cost_estimate": 0.2767,
+        "cost_unit_note": "按费用配置页面金额单位估算；实际币种以账单为准"
+      },
+      "script_completed": true,
+      "fatal": false,
+      "target_case_ids": [
+        "N092",
+        "N093",
+        "N094",
+        "N095",
+        "N096",
+        "N097",
+        "N104",
+        "N106",
+        "N114",
+        "N118",
+        "N119"
+      ],
+      "note": "仅补11个未完成点位：N092与10个未运行点。"
+    },
+    "combined_60": {
+      "summary": {
+        "n_runs": 60,
+        "final_used_for_scoring": 44,
+        "strict_clean": 0,
+        "structure_valid": 44,
+        "trace_consistent": 44,
+        "routes": {
+          "null": 60
+        },
+        "failure_stop_categories": {
+          "protocol_or_action": 16
+        },
+        "calls_used_distribution": {
+          "4": 44,
+          "3": 16
+        },
+        "fatal": 0,
+        "semantic_scored": 0,
+        "complete_handoff_pass_scored": 0
+      },
+      "call_stats": {
+        "n_calls": 227,
+        "calls_with_usage": 226,
+        "prompt_tokens": 851291,
+        "completion_tokens": 95749,
+        "total_tokens": 947040,
+        "returned_models": {
+          "deepseek-v4-1-flash-261017": 226,
+          "null": 1
+        },
+        "peak_cost_estimate": 3.0741,
+        "offpeak_cost_estimate": 1.537,
+        "cost_unit_note": "按费用配置页面金额单位估算；实际币种以账单为准"
+      },
+      "paired_vs_v01_C2_sufficiency": {
+        "counts": {
+          "old_false_new_true": 26,
+          "old_true_new_false": 8,
+          "both_true": 18,
+          "both_false": 8,
+          "n_paired": 60
+        },
+        "improved_case_ids": [
+          "N001",
+          "N007",
+          "N008",
+          "N010",
+          "N011",
+          "N021",
+          "N022",
+          "N023",
+          "N025",
+          "N027",
+          "N028",
+          "N029",
+          "N030",
+          "N031",
+          "N032",
+          "N033",
+          "N034",
+          "N035",
+          "N036",
+          "N044",
+          "N045",
+          "N049",
+          "N055",
+          "N094",
+          "N096",
+          "N097"
+        ],
+        "regressed_case_ids": [
+          "N002",
+          "N013",
+          "N014",
+          "N015",
+          "N018",
+          "N024",
+          "N114",
+          "N119"
+        ]
+      },
+      "merge_rule": "网络恢复01 的49条非N092点位 + 网络恢复02 的11条点位；旧N092仅留失败记录。"
+    },
+    "failure_details_combined": [
+      {
+        "case_id": "N002",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N004",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N005",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N006",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N013",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N014",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N015",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N018",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N024",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N026",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N038",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N056",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N093",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N114",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N118",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      },
+      {
+        "case_id": "N119",
+        "stop_category": "protocol_or_action",
+        "stop_reason": "当前条件停止，不重试: 核验状态与任务字段不符",
+        "calls_used": 3
+      }
+    ]
+  },
+  "notes": {
+    "scope": "当前60点探索性测试；同点位配对仅作开发性证据，不是独立验证。",
+    "semantic": "两版均未自动语义评分，semantic_score与complete_handoff_pass全为null；代码层结构可核对不等于语义完整交接通过。",
+    "v01_baseline": "v0.1 180条与 C0/C1/C2原基线结果来自既有冻结汇总，本轮未重判、未修改。",
+    "sufficiency_completion": "Sufficiency v0.2 经网络恢复02补齐11个点位后达到60/60；首轮余额中断记录保留但不进入合并结果。"
+  }
+}

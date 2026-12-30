@@ -1,0 +1,103 @@
+{
+  "version": "inspection-improved-versions-control-v0.2-20261229",
+  "all_passed": true,
+  "n_checks": 19,
+  "new_API_calls": 0,
+  "checks": [
+    {
+      "name": "输入包:60点",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "输入包:无人参参考",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "共享观察:60份ok",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "v0.1控制模块未改",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "v0.1恢复版运行器未改",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原基线汇总未改",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency-v0.2:计划与v0.1一致通过",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Sufficiency-v0.2:字段沿用v0.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency-v0.2:判据沿用v0.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:证据核验上下文只含R01_T/C/S",
+      "passed": true,
+      "detail": "['R01_C', 'R01_S', 'R01_T']"
+    },
+    {
+      "name": "Sufficiency:证据核验不泄露未分派字段",
+      "passed": true,
+      "detail": "Review ONLY the assigned task IDs: t_target, t_candidate, t_same. Their fields are: target, candidate, same_section. Return exactly one JSON object with a single top-level key reviews. Each review must have exact task_id, action, state, basis, citations and recheck_question. task_id must be one of the assigned IDs above and must appear exactly once. action is retain, qualify, return or hold. For retain or qualify, state must be a permitted state for that field; retain must keep the exact state shown in common_observation for that field. For return or hold, state must be null; return requires a concrete recheck_question, while every non-return action requires recheck_question null. basis is required. citations must be a nonempty list of {image_id, location} using only delivered images. Do not return any task ID or field other than those assigned above. Report material gaps in basis; do not invent observations or unperformed checks."
+    },
+    {
+      "name": "Sufficiency:证据核验含明确任务ID",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:证据核验任务单只含本批",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:证据核验上下文摘要已更新",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:规则核验上下文只含R01_E/D",
+      "passed": true,
+      "detail": "['R01_D', 'R01_E']"
+    },
+    {
+      "name": "Sufficiency:规则核验不泄露未分派字段",
+      "passed": true,
+      "detail": "Review ONLY the assigned task IDs: t_suff, t_screen. Their fields are: evidence_sufficiency, screening. Return exactly one JSON object with a single top-level key reviews. Each review must have exact task_id, action, state, basis, citations and recheck_question. task_id must be one of the assigned IDs above and must appear exactly once. action is retain, qualify, return or hold. evidence_sufficiency has no prior common source, so retain is forbidden for it; use qualify, hold or return. For retain or qualify, state must be a permitted state for that field. screening must equal ready_for_clause_review only when all three object conditions in R01_D are ready and evidence_sufficiency is sufficient; otherwise screening must be insufficient_evidence. For return or hold, state must be null; return requires a concrete recheck_question, while every non-return action requires recheck_question null. basis is required. citations must be a nonempty list of {image_id, location} using only delivered images. Do not return any task ID or field other than those assigned above. Report material gaps in basis; do not invent observations or unperformed checks."
+    },
+    {
+      "name": "Sufficiency:规则核验含明确任务ID",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:禁retain规则保留",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "预算:Sufficiency硬上限400",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

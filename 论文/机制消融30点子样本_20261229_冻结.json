@@ -1,0 +1,137 @@
+{
+  "status": "frozen",
+  "created": "2026-12-29",
+  "source_file": "实验/Q1候选普查_20261202/扩展准备_20261221/评分主集_60_20261221_冻结.json",
+  "source_sha256": "534d12709a43175160de5d0a50b6fdc7c0e3a48ff5932d97255c15330c94cbf7",
+  "seed": 20261229,
+  "target_n": 30,
+  "rule": "设备×防护标签分层；每非空层至少1点；剩余23点按层规模占60点比例用最大余数法分配，余数并列按层键排序；层内按slot排序后用SHA-256(seed|stratum)前16位十六进制作随机种子，random.Random.sample无放回抽取。",
+  "strata": [
+    {
+      "stratum": "58132919742038|Protective Net",
+      "device_id": "58132919742038",
+      "labels_guard": "Protective Net",
+      "size": 5,
+      "quota": 3,
+      "selected": [
+        "N002",
+        "N003",
+        "N005"
+      ]
+    },
+    {
+      "stratum": "58132919742054|Protective Net",
+      "device_id": "58132919742054",
+      "labels_guard": "Protective Net",
+      "size": 1,
+      "quota": 1,
+      "selected": [
+        "N031"
+      ]
+    },
+    {
+      "stratum": "58132919742054|Railing",
+      "device_id": "58132919742054",
+      "labels_guard": "Railing",
+      "size": 38,
+      "quota": 16,
+      "selected": [
+        "N006",
+        "N009",
+        "N010",
+        "N011",
+        "N015",
+        "N016",
+        "N017",
+        "N020",
+        "N021",
+        "N026",
+        "N027",
+        "N029",
+        "N044",
+        "N045",
+        "N094",
+        "N095"
+      ]
+    },
+    {
+      "stratum": "58132919742084|Railing",
+      "device_id": "58132919742084",
+      "labels_guard": "Railing",
+      "size": 7,
+      "quota": 4,
+      "selected": [
+        "N104",
+        "N106",
+        "N118",
+        "N119"
+      ]
+    },
+    {
+      "stratum": "58132919742102|Protective Net",
+      "device_id": "58132919742102",
+      "labels_guard": "Protective Net",
+      "size": 3,
+      "quota": 2,
+      "selected": [
+        "N032",
+        "N033"
+      ]
+    },
+    {
+      "stratum": "58132919742144|Railing",
+      "device_id": "58132919742144",
+      "labels_guard": "Railing",
+      "size": 1,
+      "quota": 1,
+      "selected": [
+        "N035"
+      ]
+    },
+    {
+      "stratum": "58132919742294|Railing",
+      "device_id": "58132919742294",
+      "labels_guard": "Railing",
+      "size": 5,
+      "quota": 3,
+      "selected": [
+        "N037",
+        "N039",
+        "N040"
+      ]
+    }
+  ],
+  "selected_slots": [
+    "N002",
+    "N003",
+    "N005",
+    "N006",
+    "N009",
+    "N010",
+    "N011",
+    "N015",
+    "N016",
+    "N017",
+    "N020",
+    "N021",
+    "N026",
+    "N027",
+    "N029",
+    "N031",
+    "N032",
+    "N033",
+    "N035",
+    "N037",
+    "N039",
+    "N040",
+    "N044",
+    "N045",
+    "N094",
+    "N095",
+    "N104",
+    "N106",
+    "N118",
+    "N119"
+  ],
+  "selected_count": 30
+}

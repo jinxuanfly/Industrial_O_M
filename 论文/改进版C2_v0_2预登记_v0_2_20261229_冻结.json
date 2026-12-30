@@ -1,0 +1,201 @@
+{
+  "status": "frozen",
+  "registration_id": "improved-c2-v0.2-selective-ledger-20261229",
+  "version": "v0.2",
+  "frozen_at": "2026-12-29",
+  "title": "C2 v0.2（按需核验+结构化未决台账）预登记（当前60点探索性测试）",
+  "language": "zh-CN",
+  "purpose": "保留 v0.1 全部冻结版本与结果不动；在当前60点语义主集上探索性测试 C2 v0.2：以单评审首轮交接为默认，仅对未达到筛查状态的三个对象字段按需核验一次，显式记录限制项并让最终交接逐条复制未决台账，同时保留筛查Gate。本轮是探索性开发测试，不是独立验证，不把结果写成确认性优于 C0/C1。",
+  "scope": {
+    "new_arm": "C2_v0_2",
+    "design": {
+      "fields": [
+        "target",
+        "candidate",
+        "same_section",
+        "protective_function",
+        "screening"
+      ],
+      "task_ids": {
+        "target": "review_target",
+        "candidate": "review_candidate",
+        "same_section": "review_same_section",
+        "protective_function": "review_protective_function",
+        "screening": "review_screening"
+      },
+      "triage": "首轮单评审直接输出最终格式交接（5字段），basis与unresolved_items必须显式写出防护功能未证实（如适用）以及任何覆盖、同步、遮挡或跨视图限制。",
+      "escalation_rule": "仅当 target/candidate/same_section 中至少一项未达到 localized/localized/supported 时，把这些非就绪字段交给 evidence_verifier 核验一次；protective_function 不触发核验，screening 不单独核验。",
+      "verification": "核验输出为 reviews，每项含 task_id、state、basis、citations、limitations；state未达筛查状态时 limitations必须非空。核验只覆盖被分派字段。",
+      "handoff": "若无需核验，首轮交接直接作为最终交接（1次调用）；若升级，则核验后另做一次最终交接（最多3次调用），最终输出必须逐字复制required_unresolved_items。",
+      "gate": "screening仍只由target、candidate、same_section三个条件推导；protective_function不是门槛；门控冲突为硬失败。"
+    },
+    "why_change": "v0.1 C2 的16条语义第5项失败与核验已写出限制但台账只按状态收集有关；此外旧C2流程固定多次分派且协议面较宽。本版针对这两点改为按需核验和显式限制台账。",
+    "comparison_reference": "v0.1 三臂与 C0/C1/C2 原冻结结果仅作同点位描述性对照；本轮不重判旧结果，不因探索性结果修改原验证结论。",
+    "new_shared_observation_calls": 0,
+    "new_c0_c1_calls": 0,
+    "automatic_retries": 0
+  },
+  "sample_file_sha256": "534d12709a43175160de5d0a50b6fdc7c0e3a48ff5932d97255c15330c94cbf7",
+  "baseline_summary_sha256": "95d7a90bd39ce1398c0889388dbbbcff275d4744bcbb5ed9589d226b65f4e254",
+  "source_package_sha256": "8637b7985684e8c72fd3f7e37b6a64d2dc5e7b57fb9abd47786640368534c43e",
+  "prompt_snapshot_sha256": "4ecfa367c77fa4058b4a6783ee1b3a30379e955783612419df0b48ee51691dfd",
+  "sample": {
+    "n": 60,
+    "file": "实验/Q1候选普查_20261202/扩展准备_20261221/评分主集_60_20261221_冻结.json",
+    "file_sha256": "534d12709a43175160de5d0a50b6fdc7c0e3a48ff5932d97255c15330c94cbf7",
+    "note": "沿用既有60点语义主集；本轮只做当前点位上的探索性开发测试，不称为独立验证。"
+  },
+  "source_package": {
+    "file": "实验/预实验/巡检条款双图对照准备_v0.1/协作闭环开发_v0.1/仅原图与规则.json",
+    "file_sha256": "8637b7985684e8c72fd3f7e37b6a64d2dc5e7b57fb9abd47786640368534c43e",
+    "note": "仅原图与规则包；不含人工参考、作者诊断、旧模型回答或旧评分。"
+  },
+  "shared_observations": {
+    "file": "实验/Q1候选普查_20261202/扩样主实验_v04_20261222/运行结果_恢复04/运行汇总.json",
+    "file_sha256": "95d7a90bd39ce1398c0889388dbbbcff275d4744bcbb5ed9589d226b65f4e254",
+    "n": 60,
+    "status_ok": 60,
+    "reused": true,
+    "new_calls": 0,
+    "note": "复用已冻结的60份共享观察；它们是模型原始主张，不是参考答案，不计入新版本单点位调用配额。"
+  },
+  "arm": {
+    "id": "C2_v0_2",
+    "label": "C2 v0.2（按需核验+未决台账）",
+    "fields": [
+      "target",
+      "candidate",
+      "same_section",
+      "protective_function",
+      "screening"
+    ],
+    "states": {
+      "target": [
+        "localized",
+        "uncertain",
+        "not_visible"
+      ],
+      "candidate": [
+        "localized",
+        "uncertain",
+        "not_visible"
+      ],
+      "same_section": [
+        "supported",
+        "uncertain"
+      ],
+      "protective_function": [
+        "established",
+        "unverified"
+      ],
+      "screening": [
+        "ready_for_clause_review",
+        "insufficient_evidence"
+      ]
+    },
+    "criteria": [
+      "R01_T",
+      "R01_C",
+      "R01_S",
+      "R01_P",
+      "R01_D"
+    ],
+    "task_ids": {
+      "target": "review_target",
+      "candidate": "review_candidate",
+      "same_section": "review_same_section",
+      "protective_function": "review_protective_function",
+      "screening": "review_screening"
+    },
+    "task_refs": [
+      "review_target",
+      "review_candidate",
+      "review_same_section",
+      "review_protective_function",
+      "review_screening"
+    ],
+    "screening_rule": "仅当target=localized、candidate=localized、same_section=supported时screening=ready_for_clause_review；否则screening=insufficient_evidence；protective_function不参与此门控。",
+    "expected_observation": "代码层：检查首轮结构有效率、直接/升级路由、Gate一致性、最终交接是否复制全部必需未决项；若升级核验改变状态，最终字段必须与更新后台账一致。语义层：本轮不自动评分，30点盲评另行开展。"
+  },
+  "model_and_budget": {
+    "model_requested": "deepseek-v4-flash",
+    "expected_returned_model": "deepseek-v4-1-flash-261017",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens_each_call": 1800,
+    "response_format": {
+      "type": "json_object"
+    },
+    "condition_call_limit": 3,
+    "max_planned_batches": 1,
+    "max_dispatches": 1,
+    "max_returns": 0,
+    "automatic_retries": 0,
+    "planned_runs": 60,
+    "estimated_calls": 100,
+    "hard_total_new_call_cap": 240,
+    "shared_observation_calls": 0,
+    "planned_structure": "首轮1次；仅非就绪核心字段升级核验1次；升级后最终交接1次；上限3次。"
+  },
+  "prompts_and_schemas": {
+    "file": "论文/改进版两版本提示词与Schema冻结_20261229.json",
+    "file_sha256": "4ecfa367c77fa4058b4a6783ee1b3a30379e955783612419df0b48ee51691dfd"
+  },
+  "code": {
+    "control_module": {
+      "file": "代码/巡检改进版控制_v0_2.py",
+      "sha256": "39b2165919a4d758f94c71cdd6baad6c4ceed7ad0a82b47f0233607fa19d9be3"
+    },
+    "runner": {
+      "file": "代码/扩样改进版两版本运行器_v0_2_20261229.py",
+      "sha256": "ba94836d67dcc32d203c19e6b3b6710fa87a8ada3a62727ed811945ef02f3258"
+    },
+    "offline_acceptance": {
+      "file": "论文/改进版C2_v0_2离线验收_20261229.json",
+      "sha256": "652cdd35f78b9c06da98866d813e1d3d9af4717f808307ab1a039b9166d69725",
+      "new_api_calls": 0
+    }
+  },
+  "endpoints": {
+    "code_level_main": {
+      "n": 60,
+      "metrics": [
+        "完成运行数、final_used_for_scoring数、strict_clean数",
+        "直接完成/升级核验/停止的路线计数",
+        "structure_valid、trace_consistent、gate_consistent计数",
+        "未决台账必需项是否逐字复制、防护功能项是否入账",
+        "停止原因分类与失败环节",
+        "单点位调用次数、输入/输出tokens、返回模型",
+        "与v0.1 C2/LedgerExit及C0/C1同点位描述性对照（仅代码层）"
+      ]
+    },
+    "semantic_auxiliary": {
+      "status": "not_started_in_this_round",
+      "note": "代码层结构不等于语义完整交接通过；语义评分另行按盲评方案开展。"
+    }
+  },
+  "failure_handling": {
+    "transport_auth_model_mismatch": "停止当前实验并保留失败记录，不自动重试。",
+    "condition_protocol_or_flow_failure": "停止当前点位当前版本，计入分母，不重跑到成功。",
+    "gate_mismatch": "不自动改正模型状态或筛查结论；原话保留并记为硬失败。",
+    "failed_outputs": "原样保留；semantic_score保持null。"
+  },
+  "immutability": {
+    "note": "本预登记冻结后，任何修改另存新版本，不覆盖原文件；v0.1冻结文件与结果不得修改。",
+    "protected_files": [
+      "代码/扩样机制消融三臂运行器_20261229_恢复01.py",
+      "代码/巡检机制消融控制_v0_1.py",
+      "论文/机制消融三臂预登记_v0_1_20261229_恢复01_冻结.json",
+      "实验/Q1候选普查_20261202/机制消融三臂_v0_1_20261229_恢复01/"
+    ]
+  },
+  "completion_criteria": [
+    "60条运行全部尝试并保存，失败与停止原因完整",
+    "代码层路线、结构、Gate与未决台账汇总完成",
+    "未修改v0.1冻结文件、结果与评分记录",
+    "未自动重试，未把失败点替换或删点",
+    "不将探索性结果写成独立验证或确认性结论"
+  ]
+}

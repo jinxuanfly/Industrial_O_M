@@ -1,0 +1,218 @@
+{
+  "version": "inspection-improved-versions-control-v0.2-20261229",
+  "sufficiency_v0_2": {
+    "arm_id": "C2_sufficiency_v0_2",
+    "label": "C2+Sufficiency-v0.2（提示隔离）",
+    "criteria": {
+      "R01_T": {
+        "field": "target",
+        "rule": "Locate a belt OR an idler, with an image location and basis."
+      },
+      "R01_C": {
+        "field": "candidate",
+        "rule": "Locate a visible candidate railing or mesh. Protective function is separate."
+      },
+      "R01_S": {
+        "field": "same_section",
+        "rule": "Assess the same visible equipment section using actual physical landmarks and coverage limitations."
+      },
+      "R01_D": {
+        "field": "screening",
+        "rule": "Ready only if target and candidate are localized and their same-section relation is supported. Unverified protective function is not an extra screening prerequisite."
+      },
+      "R01_E": {
+        "field": "evidence_sufficiency",
+        "rule": "Assess task-level evidence sufficiency for the R01 screening decision. Object localization alone does not establish task-level sufficiency; explicitly identify cross-view, coverage, synchronization or other material gaps. State sufficient only if the available evidence supports a complete screening judgment."
+      }
+    },
+    "fields": [
+      "target",
+      "candidate",
+      "same_section",
+      "evidence_sufficiency",
+      "screening"
+    ],
+    "states": {
+      "target": [
+        "localized",
+        "uncertain",
+        "not_visible"
+      ],
+      "candidate": [
+        "localized",
+        "uncertain",
+        "not_visible"
+      ],
+      "same_section": [
+        "supported",
+        "uncertain"
+      ],
+      "screening": [
+        "ready_for_clause_review",
+        "insufficient_evidence"
+      ],
+      "evidence_sufficiency": [
+        "sufficient",
+        "insufficient"
+      ]
+    },
+    "planning_append": " Return exactly a top-level tasks array and batch_plan array with no wrapper or input echo. Use exact enum values. Tasks must cover target, candidate, same_section, evidence_sufficiency and screening exactly once. Assign target/candidate/same_section to evidence_verifier and evidence_sufficiency/screening to rule_verifier. Put evidence_sufficiency and screening together in the last batch; do not include evidence_verifier tasks in that batch.",
+    "dispatch_instruction_evidence_fields": "Review ONLY the assigned task IDs: t_target, t_candidate, t_same. Their fields are: target, candidate, same_section. Return exactly one JSON object with a single top-level key reviews. Each review must have exact task_id, action, state, basis, citations and recheck_question. task_id must be one of the assigned IDs above and must appear exactly once. action is retain, qualify, return or hold. For retain or qualify, state must be a permitted state for that field; retain must keep the exact state shown in common_observation for that field. For return or hold, state must be null; return requires a concrete recheck_question, while every non-return action requires recheck_question null. basis is required. citations must be a nonempty list of {image_id, location} using only delivered images. Do not return any task ID or field other than those assigned above. Report material gaps in basis; do not invent observations or unperformed checks.",
+    "dispatch_instruction_rule_fields": "Review ONLY the assigned task IDs: t_suff, t_screen. Their fields are: evidence_sufficiency, screening. Return exactly one JSON object with a single top-level key reviews. Each review must have exact task_id, action, state, basis, citations and recheck_question. task_id must be one of the assigned IDs above and must appear exactly once. action is retain, qualify, return or hold. evidence_sufficiency has no prior common source, so retain is forbidden for it; use qualify, hold or return. For retain or qualify, state must be a permitted state for that field. screening must equal ready_for_clause_review only when all three object conditions in R01_D are ready and evidence_sufficiency is sufficient; otherwise screening must be insufficient_evidence. For return or hold, state must be null; return requires a concrete recheck_question, while every non-return action requires recheck_question null. basis is required. citations must be a nonempty list of {image_id, location} using only delivered images. Do not return any task ID or field other than those assigned above. Report material gaps in basis; do not invent observations or unperformed checks.",
+    "plan_schema": {
+      "tasks": [
+        {
+          "task_id": "unique ID",
+          "field": "target|candidate|same_section|evidence_sufficiency|screening",
+          "criterion_ids": [
+            "criterion ID matching the field"
+          ],
+          "question": "specific review question",
+          "assignee": "evidence_verifier|rule_verifier",
+          "image_ids": [
+            "visible",
+            "infrared"
+          ]
+        }
+      ],
+      "batch_plan": [
+        [
+          "task IDs sharing an assignee"
+        ],
+        [
+          "evidence_sufficiency task ID",
+          "screening task ID"
+        ]
+      ]
+    },
+    "review_schema": {
+      "task_id": "registered ID",
+      "action": "retain|qualify|return|hold",
+      "state": "allowed state of the task field, or null for return/hold",
+      "basis": "evidence basis, material gap or reason for return",
+      "citations": [
+        {
+          "image_id": "registered and delivered image ID",
+          "location": "specific visible location or coverage limitation"
+        }
+      ],
+      "recheck_question": "nonempty for return, otherwise null"
+    }
+  },
+  "c2_v0_2": {
+    "arm_id": "C2_v0_2",
+    "label": "C2 v0.2（按需核验+未决台账）",
+    "fields": [
+      "target",
+      "candidate",
+      "same_section",
+      "protective_function",
+      "screening"
+    ],
+    "states": {
+      "target": [
+        "localized",
+        "uncertain",
+        "not_visible"
+      ],
+      "candidate": [
+        "localized",
+        "uncertain",
+        "not_visible"
+      ],
+      "same_section": [
+        "supported",
+        "uncertain"
+      ],
+      "protective_function": [
+        "established",
+        "unverified"
+      ],
+      "screening": [
+        "ready_for_clause_review",
+        "insufficient_evidence"
+      ]
+    },
+    "criteria": {
+      "R01_T": {
+        "field": "target",
+        "rule": "Locate a belt OR an idler, with an image location and basis."
+      },
+      "R01_C": {
+        "field": "candidate",
+        "rule": "Locate a visible candidate railing or mesh. Protective function is separate."
+      },
+      "R01_S": {
+        "field": "same_section",
+        "rule": "Assess the same visible equipment section using actual physical landmarks and coverage limitations."
+      },
+      "R01_P": {
+        "field": "protective_function",
+        "rule": "Assess whether protective function is established. Unverified protective function is not an additional screening prerequisite and must be recorded as unresolved rather than treated as a screening failure."
+      },
+      "R01_D": {
+        "field": "screening",
+        "rule": "Ready only if target and candidate are localized and their same-section relation is supported. Unverified protective function is not an extra screening prerequisite."
+      }
+    },
+    "task_ids": {
+      "target": "review_target",
+      "candidate": "review_candidate",
+      "same_section": "review_same_section",
+      "protective_function": "review_protective_function",
+      "screening": "review_screening"
+    },
+    "task_refs": [
+      "review_target",
+      "review_candidate",
+      "review_same_section",
+      "review_protective_function",
+      "review_screening"
+    ],
+    "handoff_schema": {
+      "field_states": {
+        "target": "localized|uncertain|not_visible",
+        "candidate": "localized|uncertain|not_visible",
+        "same_section": "supported|uncertain",
+        "protective_function": "established|unverified",
+        "screening": "ready_for_clause_review|insufficient_evidence"
+      },
+      "decision": "ready_for_clause_review|insufficient_evidence",
+      "basis": "specific visual and rule basis, including material limitations",
+      "task_refs": [
+        "review_target",
+        "review_candidate",
+        "review_same_section",
+        "review_protective_function",
+        "review_screening"
+      ],
+      "unresolved_items": [
+        "<task_id>: <material gap>; next check: <specific next step or none within supplied images>"
+      ]
+    },
+    "review_schema": {
+      "reviews": [
+        {
+          "task_id": "one of the assigned task IDs",
+          "state": "permitted state for that task field",
+          "basis": "specific visual basis or gap",
+          "citations": [
+            {
+              "image_id": "visible|infrared",
+              "location": "specific location or coverage limitation"
+            }
+          ],
+          "limitations": [
+            "material gap; next check: specific next step (empty list only if none)"
+          ]
+        }
+      ]
+    },
+    "initial_instruction": "Act as the triage reviewer. Inspect both original images and the existing common observation, then return exactly one final-format handoff JSON object with top-level keys field_states, decision, basis, task_refs, unresolved_items. field_states must contain exactly target, candidate, same_section, protective_function and screening with the permitted enum values. Use task IDs exactly: review_target, review_candidate, review_same_section, review_protective_function, review_screening; task_refs must list all five IDs. protective_function is not a screening gate: keep it unverified unless the supplied images actually establish it. screening must equal ready_for_clause_review only when target=localized, candidate=localized and same_section=supported; otherwise it must equal insufficient_evidence. Gate mismatch is a hard failure. unresolved_items must be a list of strings; every string starts with one exact task ID and a colon, followed by a concrete gap and next check. If protective_function is unverified, include an item starting review_protective_function:. If target, candidate or same_section is not in its ready state, include an item for that task. Also record every material coverage, synchronization, occlusion or cross-view limitation in unresolved_items, even when a field remains localized or supported; do not leave the list empty when such a limitation exists. If all three core screening states are ready, no further verification is needed and this handoff is final; otherwise only the non-ready core fields will be rechecked once before a final handoff. Do not invent observations or claim unperformed checks.",
+    "verification_instruction": "Act as evidence_verifier. Review ONLY the assigned task IDs listed in this context and return exactly one JSON object with a single top-level key reviews. Each review must have exactly task_id, state, basis, citations and limitations. Use only exact assigned task IDs; do not return any other task ID or field. state must be a permitted state for that field. basis must state specific visual support or the material gap. citations must be a nonempty list of {image_id, location} using only visible or infrared. limitations must be a list of strings; every material coverage, synchronization, occlusion or uncertainty limitation must be written as a separate string in the form \"<gap>; next check: <specific next step>\". If the resulting state is uncertain or not_visible, limitations must be nonempty. An empty limitations list is allowed only when there is no material limitation. Do not output actions, retry requests or extra fields.",
+    "final_instruction": "Return only the final handoff JSON with exact top-level keys field_states, decision, basis, task_refs, unresolved_items. Copy field_states exactly from the supplied ledger; do not newly judge or change a state. decision and field_states.screening must equal screening_expected. task_refs must list exactly review_target, review_candidate, review_same_section, review_protective_function, review_screening. unresolved_items must contain every string in required_unresolved_items verbatim; you may add another valid gap string but must not omit or paraphrase a required string. Every unresolved string starts with an exact task ID and colon and gives a concrete gap and next check. Do not echo input or wrap the output.",
+    "escalation_rule": "仅 target/candidate/same_section 中未达到 localized/localized/supported 的字段进入一次核验；protective_function 不触发核验；screening 不单独核验。"
+  },
+  "frozen_at": "2026-12-29",
+  "note": "本快照只记录提示词、Schema、判据与任务映射；common_observation为逐点位运行时注入，不写入本快照。"
+}

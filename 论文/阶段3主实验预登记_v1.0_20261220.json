@@ -1,0 +1,168 @@
+{
+  "registration_id": "stage3-main-prereg-v1.0-20261220",
+  "status": "frozen",
+  "created_utc": "2026-12-20T18:01:34+08:00",
+  "scope": "完整协作主实验（RQ2），先A再B中的口径A，即同一基础模型多角色",
+  "business_task": "巡检资料复核人员以一个点位资料包及其已有判断为一次任务，核对材料是否支持已有判断，交付包含主张、证据依据、核验结果、未决事项与后续核对建议的交接材料；属于进入后续条款核对的建议，不是合规认定或维修决策。",
+  "sample": {
+    "file": "实验/Q1候选普查_20261202/主实验主样本_20261220/主样本选点_20_冻结.json",
+    "sha256": "c0154470888cfc3f4033156a4f99467278e4270e2becfdeac0540f93c61986d8",
+    "csv": "实验/Q1候选普查_20261202/主实验主样本_20261220/主样本选点_20.csv",
+    "csv_sha256": "7c2543df2a38b0cd3baeef7cfc6544bc4ec605850491f48c4a5fe56bcf31c405",
+    "n": 20,
+    "seed": 20261220,
+    "device_cap": 6,
+    "devices": {
+      "58132919742038": 6,
+      "58132919742054": 6,
+      "58132919742064": 1,
+      "58132919742084": 6,
+      "58132919742102": 1
+    },
+    "guard": {
+      "Protective Net": 8,
+      "Railing": 12
+    },
+    "struct": {
+      "Belt|Idler Roller": 20
+    },
+    "frozen_at": "2026-12-20T17:19:59",
+    "isolation": "test 40、E01–E30、S01–S20、五例预跑点位与H01点位均未进入本样本；冻结后不得用于调试、预跑或提示词试改"
+  },
+  "reference": {
+    "dir": "实验/Q1候选普查_20261202/主实验主样本_20261220/参考冻结_20261220",
+    "files_sha256": {
+      "独立参考表_甲_已填.md": "391f633dd585361d60db0c254ff273d0ef525b313ef695937f1b9733dfd04615",
+      "独立参考表_乙_已填.md": "fa01cd089a2de7947cf83eb7f9e8ccd8c52d2e572232efb85a4fd140ba8e1b95",
+      "评分者登记_甲.md": "8ca7e66eafdbeb20176ab537af6c63e7fc5fbeed7e5760ec0f64d9a936819510",
+      "评分者登记_乙.md": "ad7134f0966ea415e87c753700cc9c1f72a11496f88a5bf6710e1465a6767498",
+      "参考一致性核查.json": "2da1379a649b82d506b98a64d4915ceadc35cbf0d6ee26a21da6bcb9dacd7189",
+      "参考接收与一致性核查_20261220.md": "5285f029771256a16106e34cd11ad4dca46f79efe7ee832ed6e6022a3f354769"
+    },
+    "composition": "两名评分者（登记身份为甲、乙，用户确认独立填写）各自独立建立，提交于2026-12-20，建立前未看过本样本任何模型输出或作者诊断，未放大查看",
+    "agreement": "五项字段 20/20 一致，kappa 均 1.0；读数20/20一致",
+    "distribution": {
+      "screening": {
+        "ready_for_clause_review": 17,
+        "insufficient_evidence": 3
+      },
+      "insufficient_slots": [
+        "M01",
+        "M02",
+        "M12"
+      ],
+      "reason": "可见光首帧过暗、失焦或运动模糊导致候选结构无法可靠定位"
+    },
+    "use": "参考在查看任何模型输出之前冻结，后续评分只读不改"
+  },
+  "model": {
+    "model_requested": "deepseek-v4-flash",
+    "expected_returned_model": "deepseek-v4-1-flash-261017",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens_each_call": 1800,
+    "response_format": {
+      "type": "json_object"
+    },
+    "note": "沿用v0.5实际返回模型名；返回模型与登记不一致时停止整轮，不自动重试"
+  },
+  "input_materials": {
+    "images": "每点位可见光与红外首帧，来自独立参考准备_20261220/原图，未预裁、未放大、未增强",
+    "rule_card": "历史R01条款筛查判据卡（仅原图与规则.json 中 rule_card，原文未改）",
+    "common_observation": "每点位1次固定共同视觉观察调用生成的已有判断，三条件共同读取同一份原始记录；该项属于业务输入准备，不计入三条件效果比较",
+    "forbidden": "人工参考、作者诊断、评分表、旧运行输出不进入模型输入"
+  },
+  "shared_preparation": {
+    "description": "按同一模型与判据卡，对20个点位各运行1次共同视觉观察，生成已有判断（共同观察原文），作为三条件共同输入",
+    "calls": 20,
+    "per_case_max_calls": 1,
+    "automatic_retries": 0,
+    "failure_policy": "单点位格式失败或异常时保留原样，该点位不进入三条件正式运行并单独报告；不重跑到成功",
+    "scored": false
+  },
+  "conditions": [
+    {
+      "id": "C0_single_agent",
+      "name": "Single-Agent",
+      "description": "单个智能体接收全部材料（两帧原图、判据卡、已有判断），直接给出与最终交接同结构的处置建议",
+      "calls_max_per_case": 1,
+      "roles": [
+        "single_reviewer"
+      ],
+      "structured_state_constraint": false,
+      "evidence_return_check": false
+    },
+    {
+      "id": "C1_sequential_mas",
+      "name": "Sequential-MAS",
+      "description": "多角色顺序传递自然语言交接，无显式证据状态约束；证据观察角色输出自由文本笔记，复核角色接收笔记、判据卡与已有判断后输出最终交接",
+      "calls_max_per_case": 2,
+      "roles": [
+        "sequential_note_taker",
+        "sequential_reviewer"
+      ],
+      "structured_state_constraint": false,
+      "evidence_return_check": false
+    },
+    {
+      "id": "C2_proposed",
+      "name": "Proposed Collaboration",
+      "description": "复用修正版v0.3角色协作：协调角色分派核验任务，证据/判据核验角色按权限读图并逐项给出保留、限定、退回或挂起及引用，经交接前一致性检查后由交接角色输出结构化交接",
+      "calls_max_per_case": 6,
+      "roles": [
+        "review_coordinator",
+        "evidence_verifier",
+        "rule_verifier",
+        "handoff_summarizer"
+      ],
+      "structured_state_constraint": true,
+      "evidence_return_check": true
+    }
+  ],
+  "budget": {
+    "same_model_same_images_same_rule_same_input_ceiling": true,
+    "call_ceiling_per_case": "三条件均以6次为统一上限；实际调用 C0=1、C1=2、C2≤6，实际调用与token均如实报告",
+    "max_new_calls": {
+      "shared_preparation": 20,
+      "C0": 20,
+      "C1": 40,
+      "C2": 120,
+      "total_max": 200
+    },
+    "currency_or_cost": "按实际usage与平台账单报告，缺失不记为免费，不换算人员工时或企业收益"
+  },
+  "output_schema": "沿用v0.5最终交接五顶层字段：field_states、decision、basis、task_refs、unresolved_items；字段枚举与v0.3一致",
+  "scoring": {
+    "unit": "以20个点位的主权主张为单位，不按调用次数计分",
+    "layers": [
+      "判断质量：筛查状态与参考一致；目标对象、候选结构、同区段状态与参考一致",
+      "证据质量：引用真实存在、实际供图、支持主张、可回溯原图位置",
+      "协作质量：交接完整、无据主张传播、未决事项报告完整性",
+      "成本：调用次数、输入输出token、耗时"
+    ],
+    "complete_handoff_pass": "按判据v1.2第6节六项口径；第3项固定不可评；未评项保持null",
+    "blind": "评分时隐藏条件标签与运行顺序，两名评分者独立评分，分歧第三人裁决，不覆盖原表",
+    "author_posthoc": "作者事后诊断不进入参考与模型输入"
+  },
+  "statistics": {
+    "design": "同一点位内三条件配对",
+    "overall": "Cochran Q 检验",
+    "pairwise": "两两精确 McNemar 双侧检验，Holm 校正",
+    "report": "报准确率、差异及95%置信区间或效应量；n=20且筛查参考为17比3，统计效力有限，结果以描述性为主，不包装成显著",
+    "noise_baseline": "8.3%同提示两次字段级不一致率写入限制，小于该量级的差异不作解释",
+    "missing": "失败与解析异常保留并计入分母，未评分保持null"
+  },
+  "stopping": {
+    "fatal": "传输、鉴权、协议或返回模型与登记不一致时停止整轮并保留失败轮，不自动重试",
+    "branch": "单点位正文格式失败保留原样并停止该点位当前条件，不重试",
+    "change": "预登记后任何对照、指标、样本或模型变更须另存新版并说明理由，不覆盖旧版",
+    "seen_pilot": "v0.4/v0.5先导点位H01、H02与E01–E30、S01–S20均不进入本主实验正式结果"
+  },
+  "run_directory": "实验/Q1候选普查_20261202/主实验运行_v03_20261220",
+  "code_plan": [
+    "代码/主实验三条件运行器.py（待实现并离线检查）",
+    "复用 巡检修正版_v0_3.py、巡检交接前检查_v0_3_1.py、巡检条款证据接口.py"
+  ]
+}

@@ -1,0 +1,3930 @@
+{
+  "date": "2026-12-30",
+  "scope": "新主线阶段1：12点位任务级KG最小原型；0次API；不修改冻结文件",
+  "source_files": {
+    "巡检预实验_12点位核验交接.json": {
+      "path": "数据/实验来源/巡检预实验_12点位核验交接.json",
+      "sha256": "48483ef071ae902731484c4e2706ed8e0f8016e1256c7f7185057cf43a264eff"
+    },
+    "更正影响图谱两类任务核查.json": {
+      "path": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json",
+      "sha256": "5d6da514fa778f8b55ed4e8138a6cb6fabbdb7d6d63118f220dadd55192ee781"
+    }
+  },
+  "summary": {
+    "node_count": 119,
+    "edge_count": 314,
+    "node_types": [
+      "Claim",
+      "Clause",
+      "Correction",
+      "Frame",
+      "Handoff",
+      "Observation",
+      "Point",
+      "Verification"
+    ],
+    "edge_relations": [
+      "ABOUT",
+      "APPLIES_TO",
+      "BASED_ON",
+      "CHECKS",
+      "DEPENDS_ON",
+      "OBSERVED_IN",
+      "REVISES",
+      "USES"
+    ],
+    "nodes_missing_source_or_version": [],
+    "edges_missing_source_or_version": [],
+    "q1_checks": {
+      "P01": "ok",
+      "P04": "ok",
+      "R04": "not_applicable"
+    },
+    "q2_checks": {
+      "P01/点位汇总": "ok",
+      "P04/点位汇总": "ok",
+      "R04/交接": "ok"
+    },
+    "q3_matches": {
+      "P01": {
+        "expected": [
+          "P01/R01/核验",
+          "P01/点位汇总"
+        ],
+        "actual": [
+          "P01/R01/核验",
+          "P01/点位汇总"
+        ],
+        "matched": true
+      },
+      "P04": {
+        "expected": [
+          "P04/R01/核验",
+          "P04/点位汇总"
+        ],
+        "actual": [
+          "P04/R01/核验",
+          "P04/点位汇总"
+        ],
+        "matched": true
+      },
+      "R04": {
+        "expected": [
+          "R04/归属",
+          "R04/交接"
+        ],
+        "actual": [
+          "R04/交接",
+          "R04/归属"
+        ],
+        "matched": true
+      }
+    },
+    "api_calls": 0
+  },
+  "nodes": {
+    "R01": {
+      "id": "R01",
+      "type": "Clause",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1",
+      "text": "研究口径 R01 v1",
+      "applicable_scope": "煤炭输送巡检首帧筛查：R01 防护对应关系，R02 明火筛查"
+    },
+    "R02": {
+      "id": "R02",
+      "type": "Clause",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2",
+      "text": "研究口径 R02 v2",
+      "applicable_scope": "煤炭输送巡检首帧筛查：R01 防护对应关系，R02 明火筛查"
+    },
+    "P01": {
+      "id": "P01",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P01/图像": {
+      "id": "P01/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0/source_image",
+      "version": "v1",
+      "point_id": "P01",
+      "frame": "000789-001",
+      "modality": "visible",
+      "uri": "Normal_data/coal_conveyor-Level04-SuspendedRail-000789/coal_conveyor-Level04-SuspendedRail-000789-001.jpg"
+    },
+    "P01/点位汇总": {
+      "id": "P01/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1",
+      "point_id": "P01",
+      "action": "留在常规流程",
+      "reason": "目标区域内的光源或火焰形态难以确认",
+      "unresolved_items": [
+        "R01 尚无法确认「能确认两者位于同一个区段」",
+        "R02 目标区域内的光源或火焰形态难以确认"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P01/R01/观察": {
+      "id": "P01/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1",
+      "point_id": "P01",
+      "card": "R01",
+      "content": "画面中部横向可定位输送带，后方上部可见网片，梁架遮住了两者的对应关系。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P01/R01/待核主张": {
+      "id": "P01/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1",
+      "point_id": "P01",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "unresolved"
+    },
+    "P01/R01/核验": {
+      "id": "P01/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1",
+      "point_id": "P01",
+      "card": "R01",
+      "result": "证据不足",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "尚无法确认「能确认两者位于同一个区段」"
+    },
+    "P01/R02/观察": {
+      "id": "P01/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1",
+      "point_id": "P01",
+      "card": "R02",
+      "content": "输送带中下部紧邻区域有阴影和梁架遮挡，画面不足以核查该区域的明火线索。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P01/R02/待核主张": {
+      "id": "P01/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1",
+      "point_id": "P01",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "unresolved"
+    },
+    "P01/R02/核验": {
+      "id": "P01/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1",
+      "point_id": "P01",
+      "card": "R02",
+      "result": "证据不足",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "目标区域内的光源或火焰形态难以确认"
+    },
+    "P02": {
+      "id": "P02",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P02/图像": {
+      "id": "P02/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2/source_image",
+      "version": "v1",
+      "point_id": "P02",
+      "frame": "000963-001",
+      "modality": "visible",
+      "uri": "Normal_data/coal_conveyor-Level04-SuspendedRail-000963/coal_conveyor-Level04-SuspendedRail-000963-001.jpg"
+    },
+    "P02/点位汇总": {
+      "id": "P02/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1",
+      "point_id": "P02",
+      "action": "留在常规流程",
+      "reason": "缺少确认筛查区域的画面参照",
+      "unresolved_items": [
+        "R01 尚无法确认「能分别定位皮带及候选防护结构」",
+        "R02 缺少确认筛查区域的画面参照"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P02/R01/观察": {
+      "id": "P02/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1",
+      "point_id": "P02",
+      "card": "R01",
+      "content": "下方能看见黄色栏杆，画面整体模糊，输送带边界和对应区段难以辨认。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P02/R01/待核主张": {
+      "id": "P02/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1",
+      "point_id": "P02",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "unresolved"
+    },
+    "P02/R01/核验": {
+      "id": "P02/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1",
+      "point_id": "P02",
+      "card": "R01",
+      "result": "证据不足",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "尚无法确认「能分别定位皮带及候选防护结构」"
+    },
+    "P02/R02/观察": {
+      "id": "P02/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1",
+      "point_id": "P02",
+      "card": "R02",
+      "content": "带体和通道边界因画面模糊难以定位，无法确定本帧的明火筛查区域。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P02/R02/待核主张": {
+      "id": "P02/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1",
+      "point_id": "P02",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "unresolved"
+    },
+    "P02/R02/核验": {
+      "id": "P02/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1",
+      "point_id": "P02",
+      "card": "R02",
+      "result": "证据不足",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "缺少确认筛查区域的画面参照"
+    },
+    "P03": {
+      "id": "P03",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P03/图像": {
+      "id": "P03/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4/source_image",
+      "version": "v1",
+      "point_id": "P03",
+      "frame": "001098-001",
+      "modality": "visible",
+      "uri": "Normal_data/coal_conveyor-Level04-SuspendedRail-001098/coal_conveyor-Level04-SuspendedRail-001098-001.jpg"
+    },
+    "P03/点位汇总": {
+      "id": "P03/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1",
+      "point_id": "P03",
+      "action": "留在常规流程",
+      "reason": "目标区域清楚，当前画面未见明火",
+      "unresolved_items": [],
+      "boundary": "开发流程记录"
+    },
+    "P03/R01/观察": {
+      "id": "P03/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1",
+      "point_id": "P03",
+      "card": "R01",
+      "content": "画面中央偏右的输送带与其两侧沿线网栏可定位，能对应同一可见区段。",
+      "observer": "助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P03/R01/待核主张": {
+      "id": "P03/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1",
+      "point_id": "P03",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "supported"
+    },
+    "P03/R01/核验": {
+      "id": "P03/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1",
+      "point_id": "P03",
+      "card": "R01",
+      "result": "可进入条款核对",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "已有观察支持本轮全部证据要求"
+    },
+    "P03/R02/观察": {
+      "id": "P03/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1",
+      "point_id": "P03",
+      "card": "R02",
+      "content": "中央偏右的带面及其紧邻可见区域较清楚，本帧未见明火。",
+      "observer": "助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P03/R02/待核主张": {
+      "id": "P03/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1",
+      "point_id": "P03",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "supported"
+    },
+    "P03/R02/核验": {
+      "id": "P03/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1",
+      "point_id": "P03",
+      "card": "R02",
+      "result": "本帧未观察到",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "目标区域清楚，当前画面未见明火"
+    },
+    "P04": {
+      "id": "P04",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P04/图像": {
+      "id": "P04/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6/source_image",
+      "version": "v1",
+      "point_id": "P04",
+      "frame": "002612-001",
+      "modality": "visible",
+      "uri": "Anomaly_data/coal_conveyor-Level02-SuspendedRail-002612/coal_conveyor-Level02-SuspendedRail-002612-001.jpg"
+    },
+    "P04/点位汇总": {
+      "id": "P04/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1",
+      "point_id": "P04",
+      "action": "留在常规流程",
+      "reason": "目标区域清楚，当前画面未见明火",
+      "unresolved_items": [],
+      "boundary": "开发流程记录"
+    },
+    "P04/R01/观察": {
+      "id": "P04/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1",
+      "point_id": "P04",
+      "card": "R01",
+      "content": "用户确认画面中央输送带两侧、左上方输送带两侧各有黄色栏杆，可对应相邻输送区段。",
+      "observer": "防护由用户观察，明火由助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P04/R01/待核主张": {
+      "id": "P04/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1",
+      "point_id": "P04",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "supported"
+    },
+    "P04/R01/核验": {
+      "id": "P04/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1",
+      "point_id": "P04",
+      "card": "R01",
+      "result": "可进入条款核对",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "已有观察支持本轮全部证据要求"
+    },
+    "P04/R02/观察": {
+      "id": "P04/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1",
+      "point_id": "P04",
+      "card": "R02",
+      "content": "中央输送带及其紧邻的可见区域未见明火。",
+      "observer": "防护由用户观察，明火由助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P04/R02/待核主张": {
+      "id": "P04/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1",
+      "point_id": "P04",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "supported"
+    },
+    "P04/R02/核验": {
+      "id": "P04/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1",
+      "point_id": "P04",
+      "card": "R02",
+      "result": "本帧未观察到",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "目标区域清楚，当前画面未见明火"
+    },
+    "P05": {
+      "id": "P05",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P05/图像": {
+      "id": "P05/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8/source_image",
+      "version": "v1",
+      "point_id": "P05",
+      "frame": "002510-001",
+      "modality": "visible",
+      "uri": "Anomaly_data/coal_conveyor-Level01-SuspendedRail-002510/coal_conveyor-Level01-SuspendedRail-002510-001.jpg"
+    },
+    "P05/点位汇总": {
+      "id": "P05/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1",
+      "point_id": "P05",
+      "action": "建议优先复核",
+      "reason": "当前帧有可见火焰，所在区域待确认",
+      "unresolved_items": [
+        "R01 尚无法确认「能分别定位皮带及候选防护结构」",
+        "R02 缺少确认筛查区域的画面参照"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P05/R01/观察": {
+      "id": "P05/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1",
+      "point_id": "P05",
+      "card": "R01",
+      "content": "画面显示墙边地面和人员，无法定位输送带与对应候选防护部件。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P05/R01/待核主张": {
+      "id": "P05/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1",
+      "point_id": "P05",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件和候选防护结构是否都能在本帧定位",
+      "status": "unresolved"
+    },
+    "P05/R01/核验": {
+      "id": "P05/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1",
+      "point_id": "P05",
+      "card": "R01",
+      "result": "证据不足",
+      "checklist": [
+        "核对输送部件和候选防护结构是否都能在本帧定位"
+      ],
+      "limitations": "尚无法确认「能分别定位皮带及候选防护结构」"
+    },
+    "P05/R02/观察": {
+      "id": "P05/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1",
+      "point_id": "P05",
+      "card": "R02",
+      "content": "画面中部偏右的地面可见火焰，火焰所在位置与输送带或人员通道的关系待确认。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P05/R02/待核主张": {
+      "id": "P05/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1",
+      "point_id": "P05",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对标注的火焰位于哪个筛查区域",
+      "status": "unresolved"
+    },
+    "P05/R02/核验": {
+      "id": "P05/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1",
+      "point_id": "P05",
+      "card": "R02",
+      "result": "证据不足",
+      "checklist": [
+        "核对标注的火焰位于哪个筛查区域"
+      ],
+      "limitations": "缺少确认筛查区域的画面参照"
+    },
+    "P06": {
+      "id": "P06",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P06/图像": {
+      "id": "P06/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10/source_image",
+      "version": "v1",
+      "point_id": "P06",
+      "frame": "002519-001",
+      "modality": "visible",
+      "uri": "Anomaly_data/coal_conveyor-Level01-SuspendedRail-002519/coal_conveyor-Level01-SuspendedRail-002519-001.jpg"
+    },
+    "P06/点位汇总": {
+      "id": "P06/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1",
+      "point_id": "P06",
+      "action": "建议优先复核",
+      "reason": "当前帧有可见火焰，所在区域待确认",
+      "unresolved_items": [
+        "R01 尚无法确认「能分别定位皮带及候选防护结构」",
+        "R02 缺少确认筛查区域的画面参照"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P06/R01/观察": {
+      "id": "P06/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1",
+      "point_id": "P06",
+      "card": "R01",
+      "content": "画面主要是地面和近处物件，缺少可定位的输送设备和候选防护结构。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P06/R01/待核主张": {
+      "id": "P06/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1",
+      "point_id": "P06",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件和候选防护结构是否都能在本帧定位",
+      "status": "unresolved"
+    },
+    "P06/R01/核验": {
+      "id": "P06/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1",
+      "point_id": "P06",
+      "card": "R01",
+      "result": "证据不足",
+      "checklist": [
+        "核对输送部件和候选防护结构是否都能在本帧定位"
+      ],
+      "limitations": "尚无法确认「能分别定位皮带及候选防护结构」"
+    },
+    "P06/R02/观察": {
+      "id": "P06/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1",
+      "point_id": "P06",
+      "card": "R02",
+      "content": "用户看见火焰，疑似在地面上。缺少判断其属于输送带附近还是人员通道的参照。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P06/R02/待核主张": {
+      "id": "P06/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1",
+      "point_id": "P06",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对标注的火焰位于哪个筛查区域",
+      "status": "unresolved"
+    },
+    "P06/R02/核验": {
+      "id": "P06/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1",
+      "point_id": "P06",
+      "card": "R02",
+      "result": "证据不足",
+      "checklist": [
+        "核对标注的火焰位于哪个筛查区域"
+      ],
+      "limitations": "缺少确认筛查区域的画面参照"
+    },
+    "P07": {
+      "id": "P07",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P07/图像": {
+      "id": "P07/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12/source_image",
+      "version": "v1",
+      "point_id": "P07",
+      "frame": "002524-001",
+      "modality": "visible",
+      "uri": "Anomaly_data/coal_conveyor-Level01-SuspendedRail-002524/coal_conveyor-Level01-SuspendedRail-002524-001.jpg"
+    },
+    "P07/点位汇总": {
+      "id": "P07/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1",
+      "point_id": "P07",
+      "action": "建议优先复核",
+      "reason": "「输送带紧邻区域」在筛查范围内，且可定位火焰",
+      "unresolved_items": [
+        "R01 尚无法确认「能确认两者位于同一个区段」"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P07/R01/观察": {
+      "id": "P07/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1",
+      "point_id": "P07",
+      "card": "R01",
+      "content": "可辨认两条输送带。画面右上有候选栏杆，难以确定它是否对应当前观察的输送区段。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P07/R01/待核主张": {
+      "id": "P07/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1",
+      "point_id": "P07",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "unresolved"
+    },
+    "P07/R01/核验": {
+      "id": "P07/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1",
+      "point_id": "P07",
+      "card": "R01",
+      "result": "证据不足",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "尚无法确认「能确认两者位于同一个区段」"
+    },
+    "P07/R02/观察": {
+      "id": "P07/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1",
+      "point_id": "P07",
+      "card": "R02",
+      "content": "用户确认画面中偏左下方可见火焰。火焰可定位在输送带紧邻的区域。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P07/R02/待核主张": {
+      "id": "P07/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1",
+      "point_id": "P07",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对标注的火焰位于哪个筛查区域",
+      "status": "supported"
+    },
+    "P07/R02/核验": {
+      "id": "P07/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1",
+      "point_id": "P07",
+      "card": "R02",
+      "result": "触发明火线索复核",
+      "checklist": [
+        "核对标注的火焰位于哪个筛查区域"
+      ],
+      "limitations": "「输送带紧邻区域」在筛查范围内，且可定位火焰"
+    },
+    "P08": {
+      "id": "P08",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P08/图像": {
+      "id": "P08/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14/source_image",
+      "version": "v1",
+      "point_id": "P08",
+      "frame": "002588-001",
+      "modality": "visible",
+      "uri": "Anomaly_data/coal_conveyor-Level01-SuspendedRail-002588/coal_conveyor-Level01-SuspendedRail-002588-001.jpg"
+    },
+    "P08/点位汇总": {
+      "id": "P08/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1",
+      "point_id": "P08",
+      "action": "建议优先复核",
+      "reason": "「旁侧人员通道」在筛查范围内，且可定位火焰",
+      "unresolved_items": [
+        "R01 尚无法确认「能分别定位皮带及候选防护结构」"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P08/R01/观察": {
+      "id": "P08/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1",
+      "point_id": "P08",
+      "card": "R01",
+      "content": "画面主体是人员通道，右侧可见栏杆及设备，无法定位需与栏杆对应的具体输送带区段。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P08/R01/待核主张": {
+      "id": "P08/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1",
+      "point_id": "P08",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件和候选防护结构是否都能在本帧定位",
+      "status": "unresolved"
+    },
+    "P08/R01/核验": {
+      "id": "P08/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1",
+      "point_id": "P08",
+      "card": "R01",
+      "result": "证据不足",
+      "checklist": [
+        "核对输送部件和候选防护结构是否都能在本帧定位"
+      ],
+      "limitations": "尚无法确认「能分别定位皮带及候选防护结构」"
+    },
+    "P08/R02/观察": {
+      "id": "P08/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1",
+      "point_id": "P08",
+      "card": "R02",
+      "content": "用户确认画面左下方可见火焰。火焰位于可定位的旁侧人员通道。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P08/R02/待核主张": {
+      "id": "P08/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1",
+      "point_id": "P08",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对标注的火焰位于哪个筛查区域",
+      "status": "supported"
+    },
+    "P08/R02/核验": {
+      "id": "P08/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1",
+      "point_id": "P08",
+      "card": "R02",
+      "result": "触发明火线索复核",
+      "checklist": [
+        "核对标注的火焰位于哪个筛查区域"
+      ],
+      "limitations": "「旁侧人员通道」在筛查范围内，且可定位火焰"
+    },
+    "P09": {
+      "id": "P09",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P09/图像": {
+      "id": "P09/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16/source_image",
+      "version": "v1",
+      "point_id": "P09",
+      "frame": "000781-001",
+      "modality": "visible",
+      "uri": "Normal_data/coal_conveyor-Level04-SuspendedRail-000781/coal_conveyor-Level04-SuspendedRail-000781-001.jpg"
+    },
+    "P09/点位汇总": {
+      "id": "P09/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1",
+      "point_id": "P09",
+      "action": "留在常规流程",
+      "reason": "目标区域内的光源或火焰形态难以确认",
+      "unresolved_items": [
+        "R02 目标区域内的光源或火焰形态难以确认"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P09/R01/观察": {
+      "id": "P09/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1",
+      "point_id": "P09",
+      "card": "R01",
+      "content": "画面前景的网栏与后方可见的带体、托辊可定位在同一区段。",
+      "observer": "助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P09/R01/待核主张": {
+      "id": "P09/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1",
+      "point_id": "P09",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "supported"
+    },
+    "P09/R01/核验": {
+      "id": "P09/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1",
+      "point_id": "P09",
+      "card": "R01",
+      "result": "可进入条款核对",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "已有观察支持本轮全部证据要求"
+    },
+    "P09/R02/观察": {
+      "id": "P09/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1",
+      "point_id": "P09",
+      "card": "R02",
+      "content": "网栏后方、画面中偏右有小亮点。能定位其所在的皮带紧邻区域，明火形态难以确认。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P09/R02/待核主张": {
+      "id": "P09/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1",
+      "point_id": "P09",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "unresolved"
+    },
+    "P09/R02/核验": {
+      "id": "P09/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1",
+      "point_id": "P09",
+      "card": "R02",
+      "result": "证据不足",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "目标区域内的光源或火焰形态难以确认"
+    },
+    "P10": {
+      "id": "P10",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P10/图像": {
+      "id": "P10/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18/source_image",
+      "version": "v1",
+      "point_id": "P10",
+      "frame": "000902-001",
+      "modality": "visible",
+      "uri": "Normal_data/coal_conveyor-Level04-SuspendedRail-000902/coal_conveyor-Level04-SuspendedRail-000902-001.jpg"
+    },
+    "P10/点位汇总": {
+      "id": "P10/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1",
+      "point_id": "P10",
+      "action": "留在常规流程",
+      "reason": "目标区域清楚，当前画面未见明火",
+      "unresolved_items": [],
+      "boundary": "开发流程记录"
+    },
+    "P10/R01/观察": {
+      "id": "P10/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1",
+      "point_id": "P10",
+      "card": "R01",
+      "content": "画面右侧输送带与左侧黄色网栏沿同一可见区段延伸。",
+      "observer": "助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P10/R01/待核主张": {
+      "id": "P10/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1",
+      "point_id": "P10",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "supported"
+    },
+    "P10/R01/核验": {
+      "id": "P10/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1",
+      "point_id": "P10",
+      "card": "R01",
+      "result": "可进入条款核对",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "已有观察支持本轮全部证据要求"
+    },
+    "P10/R02/观察": {
+      "id": "P10/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1",
+      "point_id": "P10",
+      "card": "R02",
+      "content": "右侧带面及紧邻可见区域清楚，本帧未见明火。",
+      "observer": "助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P10/R02/待核主张": {
+      "id": "P10/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1",
+      "point_id": "P10",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "supported"
+    },
+    "P10/R02/核验": {
+      "id": "P10/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1",
+      "point_id": "P10",
+      "card": "R02",
+      "result": "本帧未观察到",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "目标区域清楚，当前画面未见明火"
+    },
+    "P11": {
+      "id": "P11",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P11/图像": {
+      "id": "P11/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20/source_image",
+      "version": "v1",
+      "point_id": "P11",
+      "frame": "001042-001",
+      "modality": "visible",
+      "uri": "Normal_data/coal_conveyor-Level04-SuspendedRail-001042/coal_conveyor-Level04-SuspendedRail-001042-001.jpg"
+    },
+    "P11/点位汇总": {
+      "id": "P11/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1",
+      "point_id": "P11",
+      "action": "留在常规流程",
+      "reason": "缺少确认筛查区域的画面参照",
+      "unresolved_items": [
+        "R01 尚无法确认「能分别定位皮带及候选防护结构」",
+        "R02 缺少确认筛查区域的画面参照"
+      ],
+      "boundary": "开发流程记录"
+    },
+    "P11/R01/观察": {
+      "id": "P11/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1",
+      "point_id": "P11",
+      "card": "R01",
+      "content": "前景构件遮挡大部分设备，可看到局部网栏，输送带区段及其对应关系难以确认。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P11/R01/待核主张": {
+      "id": "P11/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1",
+      "point_id": "P11",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件和候选防护结构是否都能在本帧定位",
+      "status": "unresolved"
+    },
+    "P11/R01/核验": {
+      "id": "P11/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1",
+      "point_id": "P11",
+      "card": "R01",
+      "result": "证据不足",
+      "checklist": [
+        "核对输送部件和候选防护结构是否都能在本帧定位"
+      ],
+      "limitations": "尚无法确认「能分别定位皮带及候选防护结构」"
+    },
+    "P11/R02/观察": {
+      "id": "P11/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1",
+      "point_id": "P11",
+      "card": "R02",
+      "content": "前景构件遮挡，无法定位可核查的带面或通道区域。",
+      "observer": "助手复核",
+      "uncertainty": "uncertain"
+    },
+    "P11/R02/待核主张": {
+      "id": "P11/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1",
+      "point_id": "P11",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "unresolved"
+    },
+    "P11/R02/核验": {
+      "id": "P11/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1",
+      "point_id": "P11",
+      "card": "R02",
+      "result": "证据不足",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "缺少确认筛查区域的画面参照"
+    },
+    "P12": {
+      "id": "P12",
+      "type": "Point",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1",
+      "batch": "煤炭输送 12 点位首帧"
+    },
+    "P12/图像": {
+      "id": "P12/图像",
+      "type": "Frame",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22/source_image",
+      "version": "v1",
+      "point_id": "P12",
+      "frame": "002635-001",
+      "modality": "visible",
+      "uri": "Anomaly_data/coal_conveyor-Level02-SuspendedRail-002635/coal_conveyor-Level02-SuspendedRail-002635-001.jpg"
+    },
+    "P12/点位汇总": {
+      "id": "P12/点位汇总",
+      "type": "Handoff",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1",
+      "point_id": "P12",
+      "action": "留在常规流程",
+      "reason": "目标区域清楚，当前画面未见明火",
+      "unresolved_items": [],
+      "boundary": "开发流程记录"
+    },
+    "P12/R01/观察": {
+      "id": "P12/R01/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1",
+      "point_id": "P12",
+      "card": "R01",
+      "content": "中央输送带左侧的通道边可定位栏杆，与输送带可对应在同一可见区段。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P12/R01/待核主张": {
+      "id": "P12/R01/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1",
+      "point_id": "P12",
+      "card": "R01",
+      "field": "R01",
+      "value": "核对输送部件与候选防护结构是否对应同一区段",
+      "status": "supported"
+    },
+    "P12/R01/核验": {
+      "id": "P12/R01/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1",
+      "point_id": "P12",
+      "card": "R01",
+      "result": "可进入条款核对",
+      "checklist": [
+        "核对输送部件与候选防护结构是否对应同一区段"
+      ],
+      "limitations": "已有观察支持本轮全部证据要求"
+    },
+    "P12/R02/观察": {
+      "id": "P12/R02/观察",
+      "type": "Observation",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1",
+      "point_id": "P12",
+      "card": "R02",
+      "content": "用户确认输送带附近画面清楚，本帧未见明火。",
+      "observer": "明火由用户观察，防护由助手复核",
+      "uncertainty": "confirmed"
+    },
+    "P12/R02/待核主张": {
+      "id": "P12/R02/待核主张",
+      "type": "Claim",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1",
+      "point_id": "P12",
+      "card": "R02",
+      "field": "R02",
+      "value": "核对本帧能否支持明火判断",
+      "status": "supported"
+    },
+    "P12/R02/核验": {
+      "id": "P12/R02/核验",
+      "type": "Verification",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1",
+      "point_id": "P12",
+      "card": "R02",
+      "result": "本帧未观察到",
+      "checklist": [
+        "核对本帧能否支持明火判断"
+      ],
+      "limitations": "目标区域清楚，当前画面未见明火"
+    },
+    "R04": {
+      "id": "R04",
+      "type": "Point",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/2/point",
+      "version": "v1",
+      "batch": "测点归属独立盲评"
+    },
+    "R04/IR/帧": {
+      "id": "R04/IR/帧",
+      "type": "Frame",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/IR/帧",
+      "version": "v1",
+      "point_id": "R04",
+      "frame": "0",
+      "modality": "ir",
+      "uri": "测点归属独立盲评/R04-IR.png",
+      "source_detail": {
+        "video": "InspecSafe-V1/data/train/DATA_PATH/train/Other_modalities/coal_conveyor-Level04-SuspendedRail-000594/coal_conveyor-Level04-SuspendedRail-000594-infrared.mp4",
+        "video_sha256": "c1d275cc1d8d18dd4b981bda9b50acfe98efa484181fa0e47bae4ad433b6b2e4",
+        "frame": 0,
+        "seconds": 0.0,
+        "image_size": [
+          1280,
+          1024
+        ],
+        "decoded_rgb_sha256": "0bf1b1651e54da882fbaa993a3a003671f23963e206be49e8c2c7727afe8e2c5"
+      }
+    },
+    "R04/RGB/帧": {
+      "id": "R04/RGB/帧",
+      "type": "Frame",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/RGB/帧",
+      "version": "v1",
+      "point_id": "R04",
+      "frame": "0",
+      "modality": "visible",
+      "uri": "测点归属独立盲评/R04-RGB.png",
+      "source_detail": {
+        "video": "InspecSafe-V1/data/train/DATA_PATH/train/Other_modalities/coal_conveyor-Level04-SuspendedRail-000594/coal_conveyor-Level04-SuspendedRail-000594-visible.mp4",
+        "video_sha256": "210f463b7e42561c365da9a17fa3a4e3a8b0a3431e5ea749f46fa7ff2190a7c1",
+        "frame": 0,
+        "seconds": 0.0,
+        "image_size": [
+          2560,
+          1440
+        ],
+        "decoded_rgb_sha256": "a587e7072d10df47f45df6778b1f6d3f4ec64eac5e48886f2f82d2a38e19e02e"
+      }
+    },
+    "R04/归属观察": {
+      "id": "R04/归属观察",
+      "type": "Observation",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属观察",
+      "version": "v1",
+      "point_id": "R04",
+      "content": "两图中有可对应的参照，用户判断对应灯光。",
+      "observer": "人工参考冻结",
+      "uncertainty": "confirmed"
+    },
+    "R04/归属": {
+      "id": "R04/归属",
+      "type": "Claim",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属",
+      "version": "v1",
+      "point_id": "R04",
+      "field": "归属",
+      "value": {
+        "状态": "其他对象",
+        "对象": "灯具",
+        "显示读数": "45.2 ℃",
+        "参考原文": "两图中有可对应的参照，用户判断对应灯光。"
+      },
+      "status": "supported"
+    },
+    "R04/交接": {
+      "id": "R04/交接",
+      "type": "Handoff",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/交接",
+      "version": "v1",
+      "point_id": "R04",
+      "action": "存档为灯具测点线索，暂不转作输送部件测温记录",
+      "reason": "红外画面右上方十字落在灯具亮区；可见光中可按走道横梁及成排灯具定位对应位置。",
+      "unresolved_items": [
+        "如需具体资产编号或温度异常判定，补查设备标识与测温基准。"
+      ],
+      "boundary": "测点归属复核，不转作输送部件测温记录"
+    },
+    "COR-P01": {
+      "id": "COR-P01",
+      "type": "Correction",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/0",
+      "version": "v1",
+      "target_ref": "P01/R01/观察",
+      "before": "SAME",
+      "after": "UNKNOWN",
+      "reason": "更正观察被支持值，按已登记依赖传播",
+      "affected_expected": [
+        "P01/R01/核验",
+        "P01/点位汇总"
+      ]
+    },
+    "COR-P04": {
+      "id": "COR-P04",
+      "type": "Correction",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/1",
+      "version": "v1",
+      "target_ref": "P04/R01/观察",
+      "before": "UNKNOWN",
+      "after": "SAME",
+      "reason": "更正观察被支持值，按已登记依赖传播",
+      "affected_expected": [
+        "P04/R01/核验",
+        "P04/点位汇总"
+      ]
+    },
+    "COR-R04": {
+      "id": "COR-R04",
+      "type": "Correction",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/2",
+      "version": "v1",
+      "target_ref": "R04/归属观察",
+      "before": "既有回放前值",
+      "after": "既有回放后值",
+      "reason": "更正观察被支持值，按已登记依赖传播",
+      "affected_expected": [
+        "R04/归属",
+        "R04/交接"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "from": "P01/图像",
+      "to": "P01",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R01/观察",
+      "to": "P01/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R01/观察",
+      "to": "P01",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P01",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R01/待核主张",
+      "to": "P01",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R01/核验",
+      "to": "P01/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P01/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P01/R01/核验",
+      "to": "P01/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R01/核验",
+      "to": "P01/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/点位汇总",
+      "to": "P01/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/点位汇总",
+      "to": "P01/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R02/观察",
+      "to": "P01/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R02/观察",
+      "to": "P01",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P01",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P01/R02/待核主张",
+      "to": "P01",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R02/核验",
+      "to": "P01/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P01/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P01/R02/核验",
+      "to": "P01/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R02/核验",
+      "to": "P01/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1"
+    },
+    {
+      "from": "P01/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+      "version": "v1"
+    },
+    {
+      "from": "P01/点位汇总",
+      "to": "P01/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/点位汇总",
+      "to": "P01/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1"
+    },
+    {
+      "from": "P01/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+      "version": "v1"
+    },
+    {
+      "from": "P02/图像",
+      "to": "P02",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R01/观察",
+      "to": "P02/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R01/观察",
+      "to": "P02",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P02",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R01/待核主张",
+      "to": "P02",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R01/核验",
+      "to": "P02/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P02/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P02/R01/核验",
+      "to": "P02/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R01/核验",
+      "to": "P02/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/2",
+      "version": "v1"
+    },
+    {
+      "from": "P02/点位汇总",
+      "to": "P02/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1"
+    },
+    {
+      "from": "P02/点位汇总",
+      "to": "P02/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1"
+    },
+    {
+      "from": "P02/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R02/观察",
+      "to": "P02/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R02/观察",
+      "to": "P02",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P02",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P02/R02/待核主张",
+      "to": "P02",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R02/核验",
+      "to": "P02/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P02/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P02/R02/核验",
+      "to": "P02/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R02/核验",
+      "to": "P02/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1"
+    },
+    {
+      "from": "P02/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/3",
+      "version": "v1"
+    },
+    {
+      "from": "P02/点位汇总",
+      "to": "P02/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1"
+    },
+    {
+      "from": "P02/点位汇总",
+      "to": "P02/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1"
+    },
+    {
+      "from": "P02/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/1",
+      "version": "v1"
+    },
+    {
+      "from": "P03/图像",
+      "to": "P03",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R01/观察",
+      "to": "P03/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R01/观察",
+      "to": "P03",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P03",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R01/待核主张",
+      "to": "P03",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R01/核验",
+      "to": "P03/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P03/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P03/R01/核验",
+      "to": "P03/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R01/核验",
+      "to": "P03/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/4",
+      "version": "v1"
+    },
+    {
+      "from": "P03/点位汇总",
+      "to": "P03/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1"
+    },
+    {
+      "from": "P03/点位汇总",
+      "to": "P03/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1"
+    },
+    {
+      "from": "P03/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R02/观察",
+      "to": "P03/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R02/观察",
+      "to": "P03",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P03",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P03/R02/待核主张",
+      "to": "P03",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R02/核验",
+      "to": "P03/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P03/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P03/R02/核验",
+      "to": "P03/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R02/核验",
+      "to": "P03/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1"
+    },
+    {
+      "from": "P03/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/5",
+      "version": "v1"
+    },
+    {
+      "from": "P03/点位汇总",
+      "to": "P03/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1"
+    },
+    {
+      "from": "P03/点位汇总",
+      "to": "P03/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1"
+    },
+    {
+      "from": "P03/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/2",
+      "version": "v1"
+    },
+    {
+      "from": "P04/图像",
+      "to": "P04",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R01/观察",
+      "to": "P04/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R01/观察",
+      "to": "P04",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P04",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R01/待核主张",
+      "to": "P04",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R01/核验",
+      "to": "P04/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P04/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P04/R01/核验",
+      "to": "P04/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R01/核验",
+      "to": "P04/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+      "version": "v1"
+    },
+    {
+      "from": "P04/点位汇总",
+      "to": "P04/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1"
+    },
+    {
+      "from": "P04/点位汇总",
+      "to": "P04/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1"
+    },
+    {
+      "from": "P04/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R02/观察",
+      "to": "P04/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R02/观察",
+      "to": "P04",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P04",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P04/R02/待核主张",
+      "to": "P04",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R02/核验",
+      "to": "P04/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P04/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P04/R02/核验",
+      "to": "P04/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R02/核验",
+      "to": "P04/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1"
+    },
+    {
+      "from": "P04/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+      "version": "v1"
+    },
+    {
+      "from": "P04/点位汇总",
+      "to": "P04/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1"
+    },
+    {
+      "from": "P04/点位汇总",
+      "to": "P04/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1"
+    },
+    {
+      "from": "P04/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+      "version": "v1"
+    },
+    {
+      "from": "P05/图像",
+      "to": "P05",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R01/观察",
+      "to": "P05/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R01/观察",
+      "to": "P05",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P05",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R01/待核主张",
+      "to": "P05",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R01/核验",
+      "to": "P05/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P05/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P05/R01/核验",
+      "to": "P05/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R01/核验",
+      "to": "P05/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/8",
+      "version": "v1"
+    },
+    {
+      "from": "P05/点位汇总",
+      "to": "P05/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1"
+    },
+    {
+      "from": "P05/点位汇总",
+      "to": "P05/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1"
+    },
+    {
+      "from": "P05/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R02/观察",
+      "to": "P05/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R02/观察",
+      "to": "P05",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P05",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P05/R02/待核主张",
+      "to": "P05",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R02/核验",
+      "to": "P05/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P05/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P05/R02/核验",
+      "to": "P05/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R02/核验",
+      "to": "P05/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1"
+    },
+    {
+      "from": "P05/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/9",
+      "version": "v1"
+    },
+    {
+      "from": "P05/点位汇总",
+      "to": "P05/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1"
+    },
+    {
+      "from": "P05/点位汇总",
+      "to": "P05/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1"
+    },
+    {
+      "from": "P05/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/4",
+      "version": "v1"
+    },
+    {
+      "from": "P06/图像",
+      "to": "P06",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R01/观察",
+      "to": "P06/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R01/观察",
+      "to": "P06",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P06",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R01/待核主张",
+      "to": "P06",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R01/核验",
+      "to": "P06/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P06/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P06/R01/核验",
+      "to": "P06/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R01/核验",
+      "to": "P06/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/10",
+      "version": "v1"
+    },
+    {
+      "from": "P06/点位汇总",
+      "to": "P06/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1"
+    },
+    {
+      "from": "P06/点位汇总",
+      "to": "P06/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1"
+    },
+    {
+      "from": "P06/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R02/观察",
+      "to": "P06/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R02/观察",
+      "to": "P06",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P06",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P06/R02/待核主张",
+      "to": "P06",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R02/核验",
+      "to": "P06/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P06/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P06/R02/核验",
+      "to": "P06/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R02/核验",
+      "to": "P06/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1"
+    },
+    {
+      "from": "P06/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/11",
+      "version": "v1"
+    },
+    {
+      "from": "P06/点位汇总",
+      "to": "P06/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1"
+    },
+    {
+      "from": "P06/点位汇总",
+      "to": "P06/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1"
+    },
+    {
+      "from": "P06/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/5",
+      "version": "v1"
+    },
+    {
+      "from": "P07/图像",
+      "to": "P07",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R01/观察",
+      "to": "P07/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R01/观察",
+      "to": "P07",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P07",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R01/待核主张",
+      "to": "P07",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R01/核验",
+      "to": "P07/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P07/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P07/R01/核验",
+      "to": "P07/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R01/核验",
+      "to": "P07/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/12",
+      "version": "v1"
+    },
+    {
+      "from": "P07/点位汇总",
+      "to": "P07/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1"
+    },
+    {
+      "from": "P07/点位汇总",
+      "to": "P07/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1"
+    },
+    {
+      "from": "P07/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R02/观察",
+      "to": "P07/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R02/观察",
+      "to": "P07",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P07",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P07/R02/待核主张",
+      "to": "P07",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R02/核验",
+      "to": "P07/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1",
+      "result": "触发明火线索复核"
+    },
+    {
+      "from": "P07/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1",
+      "result": "触发明火线索复核"
+    },
+    {
+      "from": "P07/R02/核验",
+      "to": "P07/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R02/核验",
+      "to": "P07/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1"
+    },
+    {
+      "from": "P07/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/13",
+      "version": "v1"
+    },
+    {
+      "from": "P07/点位汇总",
+      "to": "P07/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1"
+    },
+    {
+      "from": "P07/点位汇总",
+      "to": "P07/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1"
+    },
+    {
+      "from": "P07/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/6",
+      "version": "v1"
+    },
+    {
+      "from": "P08/图像",
+      "to": "P08",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R01/观察",
+      "to": "P08/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R01/观察",
+      "to": "P08",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P08",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R01/待核主张",
+      "to": "P08",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R01/核验",
+      "to": "P08/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P08/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P08/R01/核验",
+      "to": "P08/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R01/核验",
+      "to": "P08/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/14",
+      "version": "v1"
+    },
+    {
+      "from": "P08/点位汇总",
+      "to": "P08/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1"
+    },
+    {
+      "from": "P08/点位汇总",
+      "to": "P08/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1"
+    },
+    {
+      "from": "P08/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R02/观察",
+      "to": "P08/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R02/观察",
+      "to": "P08",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P08",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P08/R02/待核主张",
+      "to": "P08",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R02/核验",
+      "to": "P08/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1",
+      "result": "触发明火线索复核"
+    },
+    {
+      "from": "P08/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1",
+      "result": "触发明火线索复核"
+    },
+    {
+      "from": "P08/R02/核验",
+      "to": "P08/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R02/核验",
+      "to": "P08/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1"
+    },
+    {
+      "from": "P08/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/15",
+      "version": "v1"
+    },
+    {
+      "from": "P08/点位汇总",
+      "to": "P08/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1"
+    },
+    {
+      "from": "P08/点位汇总",
+      "to": "P08/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1"
+    },
+    {
+      "from": "P08/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/7",
+      "version": "v1"
+    },
+    {
+      "from": "P09/图像",
+      "to": "P09",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R01/观察",
+      "to": "P09/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R01/观察",
+      "to": "P09",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P09",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R01/待核主张",
+      "to": "P09",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R01/核验",
+      "to": "P09/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P09/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P09/R01/核验",
+      "to": "P09/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R01/核验",
+      "to": "P09/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/16",
+      "version": "v1"
+    },
+    {
+      "from": "P09/点位汇总",
+      "to": "P09/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1"
+    },
+    {
+      "from": "P09/点位汇总",
+      "to": "P09/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1"
+    },
+    {
+      "from": "P09/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R02/观察",
+      "to": "P09/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R02/观察",
+      "to": "P09",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P09",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P09/R02/待核主张",
+      "to": "P09",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R02/核验",
+      "to": "P09/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P09/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P09/R02/核验",
+      "to": "P09/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R02/核验",
+      "to": "P09/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1"
+    },
+    {
+      "from": "P09/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/17",
+      "version": "v1"
+    },
+    {
+      "from": "P09/点位汇总",
+      "to": "P09/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1"
+    },
+    {
+      "from": "P09/点位汇总",
+      "to": "P09/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1"
+    },
+    {
+      "from": "P09/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/8",
+      "version": "v1"
+    },
+    {
+      "from": "P10/图像",
+      "to": "P10",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R01/观察",
+      "to": "P10/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R01/观察",
+      "to": "P10",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P10",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R01/待核主张",
+      "to": "P10",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R01/核验",
+      "to": "P10/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P10/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P10/R01/核验",
+      "to": "P10/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R01/核验",
+      "to": "P10/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/18",
+      "version": "v1"
+    },
+    {
+      "from": "P10/点位汇总",
+      "to": "P10/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1"
+    },
+    {
+      "from": "P10/点位汇总",
+      "to": "P10/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1"
+    },
+    {
+      "from": "P10/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R02/观察",
+      "to": "P10/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R02/观察",
+      "to": "P10",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P10",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P10/R02/待核主张",
+      "to": "P10",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R02/核验",
+      "to": "P10/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P10/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P10/R02/核验",
+      "to": "P10/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R02/核验",
+      "to": "P10/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1"
+    },
+    {
+      "from": "P10/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/19",
+      "version": "v1"
+    },
+    {
+      "from": "P10/点位汇总",
+      "to": "P10/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1"
+    },
+    {
+      "from": "P10/点位汇总",
+      "to": "P10/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1"
+    },
+    {
+      "from": "P10/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/9",
+      "version": "v1"
+    },
+    {
+      "from": "P11/图像",
+      "to": "P11",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R01/观察",
+      "to": "P11/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R01/观察",
+      "to": "P11",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P11",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R01/待核主张",
+      "to": "P11",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R01/核验",
+      "to": "P11/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P11/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P11/R01/核验",
+      "to": "P11/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R01/核验",
+      "to": "P11/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/20",
+      "version": "v1"
+    },
+    {
+      "from": "P11/点位汇总",
+      "to": "P11/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1"
+    },
+    {
+      "from": "P11/点位汇总",
+      "to": "P11/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1"
+    },
+    {
+      "from": "P11/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R02/观察",
+      "to": "P11/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R02/观察",
+      "to": "P11",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P11",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P11/R02/待核主张",
+      "to": "P11",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R02/核验",
+      "to": "P11/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P11/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1",
+      "result": "证据不足"
+    },
+    {
+      "from": "P11/R02/核验",
+      "to": "P11/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R02/核验",
+      "to": "P11/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1"
+    },
+    {
+      "from": "P11/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/21",
+      "version": "v1"
+    },
+    {
+      "from": "P11/点位汇总",
+      "to": "P11/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1"
+    },
+    {
+      "from": "P11/点位汇总",
+      "to": "P11/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1"
+    },
+    {
+      "from": "P11/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/10",
+      "version": "v1"
+    },
+    {
+      "from": "P12/图像",
+      "to": "P12",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R01/观察",
+      "to": "P12/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R01/观察",
+      "to": "P12",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1"
+    },
+    {
+      "from": "R01",
+      "to": "P12",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R01/待核主张",
+      "to": "P12",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R01/核验",
+      "to": "P12/R01/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P12/R01/核验",
+      "to": "R01",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1",
+      "result": "可进入条款核对"
+    },
+    {
+      "from": "P12/R01/核验",
+      "to": "P12/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R01/核验",
+      "to": "P12/R01/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R01/核验",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/22",
+      "version": "v1"
+    },
+    {
+      "from": "P12/点位汇总",
+      "to": "P12/R01/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1"
+    },
+    {
+      "from": "P12/点位汇总",
+      "to": "P12/R01/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1"
+    },
+    {
+      "from": "P12/点位汇总",
+      "to": "R01",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R02/观察",
+      "to": "P12/图像",
+      "relation": "OBSERVED_IN",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R02/观察",
+      "to": "P12",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1"
+    },
+    {
+      "from": "R02",
+      "to": "P12",
+      "relation": "APPLIES_TO",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+      "version": "v2"
+    },
+    {
+      "from": "P12/R02/待核主张",
+      "to": "P12",
+      "relation": "ABOUT",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R02/核验",
+      "to": "P12/R02/待核主张",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P12/R02/核验",
+      "to": "R02",
+      "relation": "CHECKS",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1",
+      "result": "本帧未观察到"
+    },
+    {
+      "from": "P12/R02/核验",
+      "to": "P12/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R02/核验",
+      "to": "P12/R02/观察",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1"
+    },
+    {
+      "from": "P12/R02/核验",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/23",
+      "version": "v1"
+    },
+    {
+      "from": "P12/点位汇总",
+      "to": "P12/R02/核验",
+      "relation": "DEPENDS_ON",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1"
+    },
+    {
+      "from": "P12/点位汇总",
+      "to": "P12/R02/观察",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1"
+    },
+    {
+      "from": "P12/点位汇总",
+      "to": "R02",
+      "relation": "USES",
+      "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/11",
+      "version": "v1"
+    },
+    {
+      "from": "R04/归属观察",
+      "to": "R04/IR/帧",
+      "relation": "OBSERVED_IN",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属观察",
+      "version": "v1"
+    },
+    {
+      "from": "R04/归属观察",
+      "to": "R04/RGB/帧",
+      "relation": "OBSERVED_IN",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属观察",
+      "version": "v1"
+    },
+    {
+      "from": "R04/归属观察",
+      "to": "R04",
+      "relation": "ABOUT",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属观察",
+      "version": "v1"
+    },
+    {
+      "from": "R04/归属",
+      "to": "R04",
+      "relation": "ABOUT",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属",
+      "version": "v1"
+    },
+    {
+      "from": "R04/归属",
+      "to": "R04/归属观察",
+      "relation": "USES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属",
+      "version": "v1"
+    },
+    {
+      "from": "R04/归属",
+      "to": "R04/归属观察",
+      "relation": "BASED_ON",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属",
+      "version": "v1"
+    },
+    {
+      "from": "R04/交接",
+      "to": "R04/归属",
+      "relation": "DEPENDS_ON",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/交接",
+      "version": "v1"
+    },
+    {
+      "from": "R04/交接",
+      "to": "R04/归属观察",
+      "relation": "USES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/交接",
+      "version": "v1"
+    },
+    {
+      "from": "COR-P01",
+      "to": "P01/R01/核验",
+      "relation": "REVISES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/0",
+      "version": "v1"
+    },
+    {
+      "from": "COR-P01",
+      "to": "P01/点位汇总",
+      "relation": "REVISES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/0",
+      "version": "v1"
+    },
+    {
+      "from": "COR-P04",
+      "to": "P04/R01/核验",
+      "relation": "REVISES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/1",
+      "version": "v1"
+    },
+    {
+      "from": "COR-P04",
+      "to": "P04/点位汇总",
+      "relation": "REVISES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/1",
+      "version": "v1"
+    },
+    {
+      "from": "COR-R04",
+      "to": "R04/归属",
+      "relation": "REVISES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/2",
+      "version": "v1"
+    },
+    {
+      "from": "COR-R04",
+      "to": "R04/交接",
+      "relation": "REVISES",
+      "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/2",
+      "version": "v1"
+    }
+  ],
+  "queries": {
+    "Q1": {
+      "P01": {
+        "query": "Q1",
+        "point": "P01",
+        "status": "ok",
+        "applicable_clauses": [
+          {
+            "clause_id": "R01",
+            "clause_version": "v1",
+            "clause_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+            "verification_id": "P01/R01/核验",
+            "verification_result": "证据不足",
+            "status": "insufficient_evidence",
+            "missing_or_limitations": "尚无法确认「能确认两者位于同一个区段」",
+            "verification_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0"
+          },
+          {
+            "clause_id": "R02",
+            "clause_version": "v2",
+            "clause_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+            "verification_id": "P01/R02/核验",
+            "verification_result": "证据不足",
+            "status": "insufficient_evidence",
+            "missing_or_limitations": "目标区域内的光源或火焰形态难以确认",
+            "verification_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1"
+          }
+        ]
+      },
+      "P04": {
+        "query": "Q1",
+        "point": "P04",
+        "status": "ok",
+        "applicable_clauses": [
+          {
+            "clause_id": "R01",
+            "clause_version": "v1",
+            "clause_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R01",
+            "verification_id": "P04/R01/核验",
+            "verification_result": "可进入条款核对",
+            "status": "supported",
+            "missing_or_limitations": "已有观察支持本轮全部证据要求",
+            "verification_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6"
+          },
+          {
+            "clause_id": "R02",
+            "clause_version": "v2",
+            "clause_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/rules/R02",
+            "verification_id": "P04/R02/核验",
+            "verification_result": "本帧未观察到",
+            "status": "supported",
+            "missing_or_limitations": "目标区域清楚，当前画面未见明火",
+            "verification_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7"
+          }
+        ]
+      },
+      "R04": {
+        "query": "Q1",
+        "point": "R04",
+        "status": "not_applicable",
+        "applicable_clauses": [],
+        "reason": "现有记录中该点位没有已登记的适用判据，不补造判据",
+        "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/checks/2/point"
+      }
+    },
+    "Q2": {
+      "P01/点位汇总": {
+        "query": "Q2",
+        "handoff": "P01/点位汇总",
+        "status": "ok",
+        "chain": [
+          {
+            "id": "P01/R01/核验",
+            "type": "Verification",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+            "version": "v1"
+          },
+          {
+            "id": "P01/R02/核验",
+            "type": "Verification",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+            "version": "v1"
+          },
+          {
+            "id": "P01/R01/观察",
+            "type": "Observation",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+            "version": "v1"
+          },
+          {
+            "id": "P01/R02/观察",
+            "type": "Observation",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/1",
+            "version": "v1"
+          }
+        ],
+        "missing_source": [],
+        "handoff_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0"
+      },
+      "P04/点位汇总": {
+        "query": "Q2",
+        "handoff": "P04/点位汇总",
+        "status": "ok",
+        "chain": [
+          {
+            "id": "P04/R01/核验",
+            "type": "Verification",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+            "version": "v1"
+          },
+          {
+            "id": "P04/R02/核验",
+            "type": "Verification",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+            "version": "v1"
+          },
+          {
+            "id": "P04/R01/观察",
+            "type": "Observation",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+            "version": "v1"
+          },
+          {
+            "id": "P04/R02/观察",
+            "type": "Observation",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/7",
+            "version": "v1"
+          }
+        ],
+        "missing_source": [],
+        "handoff_source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3"
+      },
+      "R04/交接": {
+        "query": "Q2",
+        "handoff": "R04/交接",
+        "status": "ok",
+        "chain": [
+          {
+            "id": "R04/归属",
+            "type": "Claim",
+            "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属",
+            "version": "v1"
+          },
+          {
+            "id": "R04/归属观察",
+            "type": "Observation",
+            "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属观察",
+            "version": "v1"
+          }
+        ],
+        "missing_source": [],
+        "handoff_source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/交接"
+      }
+    },
+    "Q3": {
+      "P01": {
+        "query": "Q3",
+        "input": "P01/R01/观察",
+        "start": "P01/R01/观察",
+        "status": "ok",
+        "affected_outputs": [
+          "P01/R01/核验",
+          "P01/点位汇总"
+        ],
+        "affected_detail": [
+          {
+            "id": "P01/R01/核验",
+            "type": "Verification",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/0",
+            "version": "v1"
+          },
+          {
+            "id": "P01/点位汇总",
+            "type": "Handoff",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/0",
+            "version": "v1"
+          }
+        ]
+      },
+      "P04": {
+        "query": "Q3",
+        "input": "P04/R01/观察",
+        "start": "P04/R01/观察",
+        "status": "ok",
+        "affected_outputs": [
+          "P04/R01/核验",
+          "P04/点位汇总"
+        ],
+        "affected_detail": [
+          {
+            "id": "P04/R01/核验",
+            "type": "Verification",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/handoffs/6",
+            "version": "v1"
+          },
+          {
+            "id": "P04/点位汇总",
+            "type": "Handoff",
+            "source_ref": "数据/实验来源/巡检预实验_12点位核验交接.json#/recommendations/3",
+            "version": "v1"
+          }
+        ]
+      },
+      "R04": {
+        "query": "Q3",
+        "input": "R04/归属观察",
+        "start": "R04/归属观察",
+        "status": "ok",
+        "affected_outputs": [
+          "R04/交接",
+          "R04/归属"
+        ],
+        "affected_detail": [
+          {
+            "id": "R04/交接",
+            "type": "Handoff",
+            "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/交接",
+            "version": "v1"
+          },
+          {
+            "id": "R04/归属",
+            "type": "Claim",
+            "source_ref": "实验/预实验/巡检盲审试填/更正影响图谱两类任务核查.json#/nodes/R04/归属",
+            "version": "v1"
+          }
+        ]
+      }
+    }
+  },
+  "unresolved_probes": {
+    "q1_unknown_point": {
+      "query": "Q1",
+      "point": "NO_SUCH_POINT",
+      "status": "unresolved",
+      "reason": "点位不存在，不能生成虚假判据",
+      "source_ref": null
+    },
+    "q2_unknown_handoff": {
+      "query": "Q2",
+      "handoff": "NO_SUCH_HANDOFF",
+      "status": "unresolved",
+      "reason": "交接不存在，不能生成虚假引用",
+      "source_ref": null
+    },
+    "q3_unknown_observation": {
+      "query": "Q3",
+      "input": "NO_SUCH_OBSERVATION",
+      "status": "unresolved",
+      "reason": "对象不存在，不能补造影响范围",
+      "affected_outputs": []
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "status": "frozen",
+  "created": "2026-12-29",
+  "registration_id": "mechanism-ablation-3arms-v0.1-20261229",
+  "note": "提示词与 Schema 全文快照；common_observation 为逐点位运行时注入，不写入本快照。",
+  "arms": {
+    "C2_sufficiency": {
+      "label": "C2+Sufficiency",
+      "planning_instruction": "Decompose the R01 screening work into exactly five registered tasks: target, candidate, same_section, evidence_sufficiency and screening. Assign target/candidate/same_section to evidence_verifier and evidence_sufficiency/screening to rule_verifier. Return batch_plan with 1-3 nonempty batches covering all task IDs exactly once. The last batch must contain evidence_sufficiency and screening together; it must not contain any evidence_verifier task. Do not provide reference answers or invent observations. Missing fields will remain not assigned. Return exactly a top-level tasks array and batch_plan array. Use exact enum values. Tasks must cover target, candidate, same_section, evidence_sufficiency and screening exactly once. Assign target/candidate/same_section to evidence_verifier and evidence_sufficiency/screening to rule_verifier. Put evidence_sufficiency and screening together in the last batch; do not include evidence_verifier tasks in that batch. Do not echo input or wrap the result in plan_schema.",
+      "plan_schema": {
+        "tasks": [
+          {
+            "task_id": "unique ID",
+            "field": "target|candidate|same_section|evidence_sufficiency|screening",
+            "criterion_ids": [
+              "criterion ID matching the field"
+            ],
+            "question": "specific review question",
+            "assignee": "evidence_verifier|rule_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          }
+        ],
+        "batch_plan": [
+          [
+            "task IDs sharing an assignee"
+          ],
+          [
+            "evidence_sufficiency task ID",
+            "screening task ID"
+          ]
+        ]
+      },
+      "criteria": {
+        "R01_T": {
+          "field": "target",
+          "rule": "Locate a belt OR an idler, with an image location and basis."
+        },
+        "R01_C": {
+          "field": "candidate",
+          "rule": "Locate a visible candidate railing or mesh. Protective function is separate."
+        },
+        "R01_S": {
+          "field": "same_section",
+          "rule": "Assess the same visible equipment section using actual physical landmarks and coverage limitations."
+        },
+        "R01_D": {
+          "field": "screening",
+          "rule": "Ready only if target and candidate are localized and their same-section relation is supported. Unverified protective function is not an extra screening prerequisite."
+        },
+        "R01_E": {
+          "field": "evidence_sufficiency",
+          "rule": "Assess task-level evidence sufficiency for the R01 screening decision. Object localization alone does not establish task-level sufficiency; explicitly identify cross-view, coverage, synchronization or other material gaps. State sufficient only if the available evidence supports a complete screening judgment."
+        }
+      },
+      "review_instruction": "Return a JSON object with reviews array, one per dispatched task. Source claims are fallible. Report gaps; do not invent a recheck or protective function. Review each assigned common source field against the images. retain keeps its exact state; qualify explicitly limits or revises it with a reason. return requires a concrete recheck question; hold leaves it unresolved. Reply only with top-level reviews; no wrapper or input echo. For evidence_sufficiency, retain is not allowed because there is no prior claim; use qualify, hold, or return. Set evidence_sufficiency to sufficient or insufficient with an explicit cross-view, coverage, synchronization or other task-level evidence basis. screening must equal ready_for_clause_review only when the three object conditions and evidence_sufficiency=sufficient both hold.",
+      "review_schema": {
+        "task_id": "registered ID",
+        "action": "retain|qualify|return|hold",
+        "state": "allowed state of the task field, or null for return/hold",
+        "basis": "evidence basis, material gap or reason for return",
+        "citations": [
+          {
+            "image_id": "registered and delivered image ID",
+            "location": "specific visible location or coverage limitation"
+          }
+        ],
+        "recheck_question": "nonempty for return, otherwise null"
+      },
+      "handoff_instruction": "Return only the final JSON with exact top-level field_states, decision, basis, task_refs, unresolved_items. Copy actual task states; do not newly judge or fill missing states. Cite all task IDs. Each unresolved string starts with its task ID and colon and gives a concrete gap and next check. Prefer concise prose: basis about 600 characters and each gap about 120, but preserve material limitations. Do not echo input, reproduce reviews or wrap output in a schema. No new observations or unperformed on-site action. field_states must include exactly the keys shown.",
+      "canonical_plan": {
+        "tasks": [
+          {
+            "task_id": "t_target",
+            "field": "target",
+            "criterion_ids": [
+              "R01_T"
+            ],
+            "question": "验证target",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_candidate",
+            "field": "candidate",
+            "criterion_ids": [
+              "R01_C"
+            ],
+            "question": "验证candidate",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_same",
+            "field": "same_section",
+            "criterion_ids": [
+              "R01_S"
+            ],
+            "question": "验证same_section",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_suff",
+            "field": "evidence_sufficiency",
+            "criterion_ids": [
+              "R01_E"
+            ],
+            "question": "验证evidence_sufficiency",
+            "assignee": "rule_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_screen",
+            "field": "screening",
+            "criterion_ids": [
+              "R01_D"
+            ],
+            "question": "验证screening",
+            "assignee": "rule_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          }
+        ],
+        "batch_plan": [
+          [
+            "t_target",
+            "t_candidate",
+            "t_same"
+          ],
+          [
+            "t_suff",
+            "t_screen"
+          ]
+        ]
+      },
+      "hashes": {
+        "planning_instruction_sha256": "8aeb9efae3d36461d020a8deb3fc872b1f589aad6d7aca068f6d6dbde1ffe8a5",
+        "plan_schema_sha256": "83932f093b0c46c66ff17839d320a815c6344426723a4217a17caa4bf4891ede",
+        "criteria_sha256": "cc94ef511f2cdd041cba6d6cda201a91a1afbcc0e2d7621957410960172e0801",
+        "review_instruction_sha256": "3ab02b5b0f7f27510eb3c2dd566c7387037846520b17d8f1dab30230c14749ff",
+        "review_schema_sha256": "ac6ad4df203d61572f4d2baa8a70efe9632dc1d7f721695b77dec9d00bf0a081",
+        "handoff_instruction_sha256": "2ce6b160095b3ac304f46716b77f26211ed087feece2eda95b420601cada9594"
+      }
+    },
+    "C2_ledger_exit": {
+      "label": "C2+LedgerExit",
+      "planning_instruction": "Decompose the R01 screening work into exactly five registered tasks: target, candidate, same_section, protective_function and screening. Assign target/candidate/same_section/protective_function to evidence_verifier and screening to rule_verifier. Return batch_plan with 1-3 nonempty batches covering all task IDs exactly once. The screening task must be alone in the last batch. protective_function is not a screening gate. Do not provide reference answers or invent observations. Return exactly a top-level tasks array and batch_plan array. Use exact enum values. Tasks must cover target, candidate, same_section, protective_function and screening exactly once. Assign target/candidate/same_section/protective_function to evidence_verifier and screening to rule_verifier. Put screening alone in the last batch. protective_function is not a screening gate. Do not echo input or wrap the result in plan_schema.",
+      "plan_schema": {
+        "tasks": [
+          {
+            "task_id": "unique ID",
+            "field": "target|candidate|same_section|protective_function|screening",
+            "criterion_ids": [
+              "criterion ID matching the field"
+            ],
+            "question": "specific review question",
+            "assignee": "evidence_verifier|rule_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          }
+        ],
+        "batch_plan": [
+          [
+            "task IDs sharing an assignee"
+          ],
+          [
+            "screening task ID"
+          ]
+        ]
+      },
+      "criteria": {
+        "R01_T": {
+          "field": "target",
+          "rule": "Locate a belt OR an idler, with an image location and basis."
+        },
+        "R01_C": {
+          "field": "candidate",
+          "rule": "Locate a visible candidate railing or mesh. Protective function is separate."
+        },
+        "R01_S": {
+          "field": "same_section",
+          "rule": "Assess the same visible equipment section using actual physical landmarks and coverage limitations."
+        },
+        "R01_D": {
+          "field": "screening",
+          "rule": "Ready only if target and candidate are localized and their same-section relation is supported. Unverified protective function is not an extra screening prerequisite."
+        },
+        "R01_P": {
+          "field": "protective_function",
+          "rule": "Assess whether protective function is established. Unverified protective function is not an additional screening prerequisite and must be recorded as unresolved rather than treated as a screening failure."
+        }
+      },
+      "review_instruction": "Return a JSON object with reviews array, one per dispatched task. Source claims are fallible. Report gaps; do not invent a recheck or protective function. Review each assigned common source field against the images. retain keeps its exact state; qualify explicitly limits or revises it with a reason. return requires a concrete recheck question; hold leaves it unresolved. Reply only with top-level reviews; no wrapper or input echo. For protective_function, retain keeps the common observation state; qualify may set established or unverified with a reason. unverified is not a screening failure; it must be carried as unresolved when not established.",
+      "review_schema": {
+        "task_id": "registered ID",
+        "action": "retain|qualify|return|hold",
+        "state": "allowed state of the task field, or null for return/hold",
+        "basis": "evidence basis, material gap or reason for return",
+        "citations": [
+          {
+            "image_id": "registered and delivered image ID",
+            "location": "specific visible location or coverage limitation"
+          }
+        ],
+        "recheck_question": "nonempty for return, otherwise null"
+      },
+      "handoff_instruction": "Return only the final JSON with exact top-level field_states, decision, basis, task_refs, unresolved_items. Copy actual task states; do not newly judge or fill missing states. Cite all task IDs. Each unresolved string starts with its task ID and colon and gives a concrete gap and next check. Prefer concise prose: basis about 600 characters and each gap about 120, but preserve material limitations. Do not echo input, reproduce reviews or wrap output in a schema. No new observations or unperformed on-site action. field_states must include exactly the keys shown.",
+      "canonical_plan": {
+        "tasks": [
+          {
+            "task_id": "t_target",
+            "field": "target",
+            "criterion_ids": [
+              "R01_T"
+            ],
+            "question": "验证target",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_candidate",
+            "field": "candidate",
+            "criterion_ids": [
+              "R01_C"
+            ],
+            "question": "验证candidate",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_same",
+            "field": "same_section",
+            "criterion_ids": [
+              "R01_S"
+            ],
+            "question": "验证same_section",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_prot",
+            "field": "protective_function",
+            "criterion_ids": [
+              "R01_P"
+            ],
+            "question": "验证protective_function",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_screen",
+            "field": "screening",
+            "criterion_ids": [
+              "R01_D"
+            ],
+            "question": "验证screening",
+            "assignee": "rule_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          }
+        ],
+        "batch_plan": [
+          [
+            "t_target",
+            "t_candidate",
+            "t_same",
+            "t_prot"
+          ],
+          [
+            "t_screen"
+          ]
+        ]
+      },
+      "hashes": {
+        "planning_instruction_sha256": "aff7f2f6f6eec61178d762e0901b64dcbfaefd25c8dc6a63f8ae8a3c7421b515",
+        "plan_schema_sha256": "84423ddfda6640b7a9343366d2cf7c2520413cbfc7e92382cd93218f54763db6",
+        "criteria_sha256": "f88dc28a97d3b7f9100e85f96d8acd2b19d2a5294dfb1d1c4c3a93161bb373da",
+        "review_instruction_sha256": "7882450d848750098eaeeff1c0ce46aade3c09c7c7e65245fee7e75463be5189",
+        "review_schema_sha256": "ac6ad4df203d61572f4d2baa8a70efe9632dc1d7f721695b77dec9d00bf0a081",
+        "handoff_instruction_sha256": "2ce6b160095b3ac304f46716b77f26211ed087feece2eda95b420601cada9594"
+      }
+    },
+    "C2_minus_gate": {
+      "label": "C2-Gate",
+      "planning_instruction": "Perform a useful initial review of the common observation against original images and R01. Return tasks for all four fields exactly once, with concrete verification questions. Assign target/candidate/same_section to evidence_verifier and screening to rule_verifier. Do not replace an uncertain finding with a reference answer. Both workflows can batch and recheck. Also choose batch_plan: one to three nonempty batches covering all task IDs exactly once. Put the screening task alone last. Grouping must reflect the verification questions; it controls actual dispatch, not just role names. Both workflows have the same batching capability and recheck limit. Return exactly a top-level tasks array and batch_plan array. Do not echo input or wrap the result in plan_schema. Use exact enum values, not strings containing alternative options.",
+      "plan_schema": {
+        "tasks": [
+          {
+            "task_id": "unique ID",
+            "field": "target|candidate|same_section|screening",
+            "criterion_ids": [
+              "criterion ID matching the field"
+            ],
+            "question": "specific review question",
+            "assignee": "evidence_verifier|rule_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          }
+        ],
+        "batch_plan": [
+          [
+            "task IDs sharing an assignee"
+          ],
+          [
+            "screening task ID"
+          ]
+        ]
+      },
+      "criteria": {
+        "R01_T": {
+          "field": "target",
+          "rule": "Locate a belt OR an idler, with an image location and basis."
+        },
+        "R01_C": {
+          "field": "candidate",
+          "rule": "Locate a visible candidate railing or mesh. Protective function is separate."
+        },
+        "R01_S": {
+          "field": "same_section",
+          "rule": "Assess the same visible equipment section using actual physical landmarks and coverage limitations."
+        },
+        "R01_D": {
+          "field": "screening",
+          "rule": "Ready only if target and candidate are localized and their same-section relation is supported. Unverified protective function is not an extra screening prerequisite."
+        }
+      },
+      "review_instruction": "Return a JSON object with reviews array, one per dispatched task. Source claims are fallible. Report gaps; do not invent a recheck or protective function. Review each assigned common source field against the images. retain keeps its exact state; qualify explicitly limits or revises it with a reason. return requires a concrete recheck question; hold leaves it unresolved. Reply only with top-level reviews; no wrapper or input echo.",
+      "review_schema": {
+        "task_id": "registered ID",
+        "action": "retain|qualify|return|hold",
+        "state": "allowed state of the task field, or null for return/hold",
+        "basis": "evidence basis, material gap or reason for return",
+        "citations": [
+          {
+            "image_id": "registered and delivered image ID",
+            "location": "specific visible location or coverage limitation"
+          }
+        ],
+        "recheck_question": "nonempty for return, otherwise null"
+      },
+      "handoff_instruction": "Return only the final JSON with exact top-level field_states, decision, basis, task_refs, unresolved_items. Copy actual task states; do not newly judge or fill missing states. Cite all task IDs. Each unresolved string starts with its task ID and colon and gives a concrete gap and next check. Prefer concise prose: basis about 600 characters and each gap about 120, but preserve material limitations. Do not echo input, reproduce reviews or wrap output in a schema. No new observations or unperformed on-site action. field_states must include exactly the keys shown.",
+      "canonical_plan": {
+        "tasks": [
+          {
+            "task_id": "t_target",
+            "field": "target",
+            "criterion_ids": [
+              "R01_T"
+            ],
+            "question": "验证target",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_candidate",
+            "field": "candidate",
+            "criterion_ids": [
+              "R01_C"
+            ],
+            "question": "验证candidate",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_same",
+            "field": "same_section",
+            "criterion_ids": [
+              "R01_S"
+            ],
+            "question": "验证same_section",
+            "assignee": "evidence_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          },
+          {
+            "task_id": "t_screen",
+            "field": "screening",
+            "criterion_ids": [
+              "R01_D"
+            ],
+            "question": "验证screening",
+            "assignee": "rule_verifier",
+            "image_ids": [
+              "visible",
+              "infrared"
+            ]
+          }
+        ],
+        "batch_plan": [
+          [
+            "t_target",
+            "t_candidate",
+            "t_same"
+          ],
+          [
+            "t_screen"
+          ]
+        ]
+      },
+      "hashes": {
+        "planning_instruction_sha256": "3c7b9019e78992beb807961a5a1860784dabc9139ab005ef9b39f8edab5d7f44",
+        "plan_schema_sha256": "20c93161d5c296bf860fe9a5fcc75f2a1634b8e1790fe4111b8ad66fcd626b5e",
+        "criteria_sha256": "a6f268b11ec8e9d53fac7ef5c9b91b5fd0bcf97778f7c2ad64fa2b5e840bca43",
+        "review_instruction_sha256": "4825eb808b4e5e144c5bc64b3727a27490c67738f10e01de3f584d1287976cf5",
+        "review_schema_sha256": "ac6ad4df203d61572f4d2baa8a70efe9632dc1d7f721695b77dec9d00bf0a081",
+        "handoff_instruction_sha256": "2ce6b160095b3ac304f46716b77f26211ed087feece2eda95b420601cada9594"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "version": "inspection-improved-versions-control-v0.2-20261229",
+  "all_passed": true,
+  "n_checks": 30,
+  "new_API_calls": 0,
+  "checks": [
+    {
+      "name": "C2v0.2:五个字段",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:五个固定任务ID",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:基础判据保留",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:新增仅R01_P",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:防护未证实不阻断筛查",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:目标不确定导致筛查不足",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:缺字段返回None",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:ready不升级核验",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:目标不确定触发核验",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:共同观察含protective_function",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:核验共同观察只含被分派字段",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:核验上下文只含R01_T",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:核验上下文只含目标任务",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:核验提示不出现未分派字段名",
+      "passed": true,
+      "detail": "Act as evidence_verifier. Review ONLY the assigned task IDs listed in this context and return exactly one JSON object with a single top-level key reviews. Each review must have exactly task_id, state, basis, citations and limitations. Use only exact assigned task IDs; do not return any other task ID or field. state must be a permitted state for that field. basis must state specific visual support or the material gap. citations must be a nonempty list of {image_id, location} using only visible or infrared. limitations must be a list of strings; every material coverage, synchronization, occlusion or uncertainty limitation must be written as a separate string in the form \"<gap>; next check: <specific next step>\". If the resulting state is uncertain or not_visible, limitations must be nonempty. An empty limitations list is allowed only when there is no material limitation. Do not output actions, retry requests or extra fields."
+    },
+    {
+      "name": "C2v0.2:直接交接结构/轨迹通过",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "C2v0.2:防护未证实漏台账被拒绝",
+      "passed": true,
+      "detail": "['防护功能未证实但未进入未决台账']"
+    },
+    {
+      "name": "C2v0.2:筛查门控冲突被拒绝",
+      "passed": true,
+      "detail": "['筛查门槛与声明不一致']"
+    },
+    {
+      "name": "C2v0.2:任务引用不全被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:未决项无任务前缀被拒绝",
+      "passed": true,
+      "detail": "['未决项缺少有效任务前缀和缺口说明', '防护功能未证实但未进入未决台账']"
+    },
+    {
+      "name": "C2v0.2:待核验首轮交接有效",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "C2v0.2:核验结果协议通过",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "C2v0.2:核验后状态更新",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:核验后保留首轮防护项并新增限制",
+      "passed": true,
+      "detail": "['review_protective_function: 防护功能未证实; next check: 现场核查', 'review_target: 红外视图饱和无法核对目标; next check: 在可用红外帧复查']"
+    },
+    {
+      "name": "C2v0.2:最终上下文要求复制全部未决项",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2v0.2:最终交接复制台账后通过",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "C2v0.2:最终漏掉必需未决项被拒绝",
+      "passed": true,
+      "detail": "['未决台账被遗漏: review_target: 红外视图饱和无法核对目标; next check: 在可用红外帧复查']"
+    },
+    {
+      "name": "C2v0.2:未就绪核验缺限制项被拒绝",
+      "passed": true,
+      "detail": "['未达筛查状态但未记录限制项']"
+    },
+    {
+      "name": "提示词快照可序列化",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "预算:C2v0.2每点位3次、总上限240",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "版本:两个独立注册ID",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

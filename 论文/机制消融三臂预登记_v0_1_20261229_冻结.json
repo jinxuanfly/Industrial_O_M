@@ -1,0 +1,339 @@
+{
+  "status": "frozen",
+  "registration_id": "mechanism-ablation-3arms-v0.1-20261229",
+  "version": "v0.1",
+  "frozen_at": "2026-12-29",
+  "title": "C2内部机制消融三臂预登记（60点语义主集）",
+  "language": "zh-CN",
+  "purpose": "在60点语义主集上，使用同一批复用共享观察，仅对C2内部三个机制组件做预注册机制消融；不检验C2是否优于C0或C1，不将三臂结果写成C2改进版有效，不替代后续独立样本验证。",
+  "scope": {
+    "new_arms": [
+      "C2_sufficiency",
+      "C2_ledger_exit",
+      "C2_minus_gate"
+    ],
+    "c2_reference": "沿用扩样主实验运行结果_恢复04中60点C2结果，不重跑、不重判、不修改",
+    "new_shared_observation_calls": 0,
+    "new_c0_c1_calls": 0,
+    "protocol_hardening_in_this_round": false,
+    "automatic_retries": 0
+  },
+  "sample_file_sha256": "534d12709a43175160de5d0a50b6fdc7c0e3a48ff5932d97255c15330c94cbf7",
+  "baseline_summary_sha256": "95d7a90bd39ce1398c0889388dbbbcff275d4744bcbb5ed9589d226b65f4e254",
+  "source_package_sha256": "8637b7985684e8c72fd3f7e37b6a64d2dc5e7b57fb9abd47786640368534c43e",
+  "sample": {
+    "n": 60,
+    "file": "实验/Q1候选普查_20261202/扩展准备_20261221/评分主集_60_20261221_冻结.json",
+    "file_sha256": "534d12709a43175160de5d0a50b6fdc7c0e3a48ff5932d97255c15330c94cbf7",
+    "csv_file": "实验/Q1候选普查_20261202/扩展准备_20261221/评分主集_60_20261221.csv",
+    "csv_sha256": "0b4826274e9614ec7361c5d26980fdea9016021d2a1d4aa70e7db9727c88b874",
+    "freeze_record_file": "实验/Q1候选普查_20261202/扩展准备_20261221/评分主集_60_20261221_冻结记录.md",
+    "freeze_record_sha256": "4fd0bb7c3ec83fb53ea528b51a305cb1474b1a47374e7cd8120a97b08ae1eaf7"
+  },
+  "source_package": {
+    "file": "实验/预实验/巡检条款双图对照准备_v0.1/协作闭环开发_v0.1/仅原图与规则.json",
+    "file_sha256": "8637b7985684e8c72fd3f7e37b6a64d2dc5e7b57fb9abd47786640368534c43e",
+    "note": "仅原图与规则包；不含人工参考、作者诊断、旧模型回答或旧评分"
+  },
+  "shared_observations": {
+    "file": "实验/Q1候选普查_20261202/扩样主实验_v04_20261222/运行结果_恢复04/运行汇总.json",
+    "file_sha256": "95d7a90bd39ce1398c0889388dbbbcff275d4744bcbb5ed9589d226b65f4e254",
+    "n": 60,
+    "status_ok": 60,
+    "protective_function_state_unverified": 60,
+    "reused": true,
+    "new_calls": 0,
+    "note": "共享观察是模型原始主张，可能错误或自相矛盾，不是参考答案；不计入新臂单点位调用配额"
+  },
+  "baseline_c2": {
+    "source": "实验/Q1候选普查_20261202/扩样主实验_v04_20261222/运行结果_恢复04/运行汇总.json",
+    "n": 60,
+    "structure_valid": 44,
+    "complete_handoff_pass": 23,
+    "note": "配对参照只沿用原冻结记录；不重新解释原评分"
+  },
+  "semantic_subsample": {
+    "n": 30,
+    "file": "论文/机制消融30点子样本_20261229_冻结.json",
+    "file_sha256": "08dbbd568ec6c59cf1d2a1439d98ae19ea91e866623793cc15f1132ab578ef7e",
+    "seed": 20261229,
+    "rule": "设备×防护标签分层；每个非空分层至少1点；剩余23点按层规模占60点比例用最大余数法分配，余数并列按层键排序；层内按slot排序后用SHA-256(seed|stratum)前16位十六进制作随机种子，random.Random.sample无放回抽取。",
+    "selected_slots": [
+      "N002",
+      "N003",
+      "N005",
+      "N006",
+      "N009",
+      "N010",
+      "N011",
+      "N015",
+      "N016",
+      "N017",
+      "N020",
+      "N021",
+      "N026",
+      "N027",
+      "N029",
+      "N031",
+      "N032",
+      "N033",
+      "N035",
+      "N037",
+      "N039",
+      "N040",
+      "N044",
+      "N045",
+      "N094",
+      "N095",
+      "N104",
+      "N106",
+      "N118",
+      "N119"
+    ],
+    "note": "未抽中的30点只进入代码层终点，不做语义通过率推断"
+  },
+  "criteria_alignment": {
+    "base_criteria": "target、candidate、same_section、screening四项的R01_T/R01_C/R01_S/R01_D判据与C2原版完全一致",
+    "C2_sufficiency_extra": "仅追加R01_E（任务层证据充分性）",
+    "C2_ledger_exit_extra": "仅追加R01_P（防护功能）",
+    "C2_minus_gate_extra": "无，使用原四项判据"
+  },
+  "arms": {
+    "C2_sufficiency": {
+      "label": "C2+Sufficiency",
+      "fields": [
+        "target",
+        "candidate",
+        "same_section",
+        "evidence_sufficiency",
+        "screening"
+      ],
+      "states": {
+        "target": [
+          "localized"
+        ],
+        "candidate": [
+          "localized"
+        ],
+        "same_section": [
+          "supported"
+        ],
+        "evidence_sufficiency": [
+          "sufficient",
+          "insufficient"
+        ],
+        "screening": [
+          "ready_for_clause_review",
+          "insufficient_evidence"
+        ]
+      },
+      "assignees": {
+        "target": "evidence_verifier",
+        "candidate": "evidence_verifier",
+        "same_section": "evidence_verifier",
+        "evidence_sufficiency": "rule_verifier",
+        "screening": "rule_verifier"
+      },
+      "batch_rule": "1-3批；最后一批必须同时包含evidence_sufficiency与screening，且不得包含evidence_verifier任务",
+      "screening_rule": "仅当target=localized、candidate=localized、same_section=supported且evidence_sufficiency=sufficient时推导ready_for_clause_review；evidence_sufficiency=insufficient时推导insufficient_evidence；充分性缺失或未完成时不补造结论",
+      "retain_rule": "evidence_sufficiency没有共同观察同名字段，禁止retain；只允许qualify、hold、return",
+      "unresolved_rule": "evidence_sufficiency=insufficient或该任务未完成时必须进入台账未决清单，并出现在最终交接unresolved_items",
+      "expected_observation": "交接前筛查结论与已声明前提矛盾类停止减少；不增加错误的ready_for_clause_review；若新增任务导致协议失败增加须同时报告"
+    },
+    "C2_ledger_exit": {
+      "label": "C2+LedgerExit",
+      "fields": [
+        "target",
+        "candidate",
+        "same_section",
+        "protective_function",
+        "screening"
+      ],
+      "states": {
+        "target": [
+          "localized"
+        ],
+        "candidate": [
+          "localized"
+        ],
+        "same_section": [
+          "supported"
+        ],
+        "protective_function": [
+          "established",
+          "unverified"
+        ],
+        "screening": [
+          "ready_for_clause_review",
+          "insufficient_evidence"
+        ]
+      },
+      "assignees": {
+        "target": "evidence_verifier",
+        "candidate": "evidence_verifier",
+        "same_section": "evidence_verifier",
+        "protective_function": "evidence_verifier",
+        "screening": "rule_verifier"
+      },
+      "batch_rule": "1-3批；前四项证据核验可在1-2批内完成；screening必须单独位于最后一批",
+      "screening_rule": "screening仍只由target、candidate、same_section三项推导；protective_function不是筛查门槛",
+      "retain_rule": "protective_function在共享观察中有原字段，允许retain，但retain状态必须等于共享观察原值；qualify可显式限定或修订",
+      "unresolved_rule": "protective_function=unverified或该任务未完成、被return/hold时必须进入台账未决清单；最终交接unresolved_items必须覆盖所有未决任务ID并写出下一步核查线索",
+      "expected_observation": "第5项交接不完整下降；交接前任务未完成或状态无效类停止减少；未决清单能承接已识别限制；不制造无依据的已证实防护功能"
+    },
+    "C2_minus_gate": {
+      "label": "C2-Gate",
+      "fields": [
+        "target",
+        "candidate",
+        "same_section",
+        "screening"
+      ],
+      "states": {
+        "target": [
+          "localized"
+        ],
+        "candidate": [
+          "localized"
+        ],
+        "same_section": [
+          "supported"
+        ],
+        "screening": [
+          "ready_for_clause_review",
+          "insufficient_evidence"
+        ]
+      },
+      "assignees": {
+        "target": "evidence_verifier",
+        "candidate": "evidence_verifier",
+        "same_section": "evidence_verifier",
+        "screening": "rule_verifier"
+      },
+      "batch_rule": "与C2原版一致，4项任务，1-3批，screening单独最后一批",
+      "screening_rule": "与C2原版一致",
+      "retain_rule": "与C2原版一致",
+      "unresolved_rule": "保留field_states、unresolved_task_ids；交接后分别记录structure_valid（Schema层）与trace_consistent（轨迹一致性层），不把trace_consistent=false改判为通过",
+      "gate_rule": "只跳过precheck.require_ready_for_handoff；保存pre_handoff_check中removed_by_arm=true，passed=null",
+      "expected_observation": "Schema合法交接数量增加；若语义错误或错误ready_for_clause_review同步增加，说明G有保护作用；若语义错误不增加，说明G主要承担流程门槛作用"
+    }
+  },
+  "model_and_budget": {
+    "model_requested": "deepseek-v4-flash",
+    "expected_returned_model": "deepseek-v4-1-flash-261017",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens_each_call": 1800,
+    "response_format": {
+      "type": "json_object"
+    },
+    "condition_call_limit": 6,
+    "structural_max_calls_without_return": 5,
+    "max_planned_batches": 3,
+    "max_dispatch_calls_including_one_return": 4,
+    "max_returns": 1,
+    "automatic_retries": 0,
+    "planned_runs": 180,
+    "estimated_calls": 670,
+    "estimated_tokens": 2700000,
+    "hard_total_new_call_cap": 900,
+    "shared_observation_calls": 0,
+    "planned_order": "按点位循环，每个点位依次运行C2_sufficiency、C2_ledger_exit、C2_minus_gate；点位顺序按60点冻结样本顺序"
+  },
+  "prompts_and_schemas": {
+    "file": "论文/机制消融三臂提示词与Schema冻结_20261229.json",
+    "file_sha256": "4f1b226e0fe839898aeacd3e9ab325c6abf3f56729c7cceb640b36494a6551e6",
+    "note": "含三臂协调者提示词、核验提示词、交接提示词、plan_schema、review_schema、criteria与规范计划；common_observation为逐点位运行时注入，不写入本快照"
+  },
+  "code": {
+    "control_module": {
+      "file": "代码/巡检机制消融控制_v0_1.py",
+      "sha256": "f19949b9ecfe2e2cdd0f6ec071cd57b38b0dddbd53319b40ba27c3adcd93a396"
+    },
+    "runner": {
+      "file": "代码/扩样机制消融三臂运行器_20261229.py",
+      "sha256": "abe4921299c66c39248a0044ee70ce8996f85789ab006586444e6dd433f348be"
+    },
+    "offline_acceptance": {
+      "file": "论文/机制消融三臂离线验收_20261229.json",
+      "sha256": "52cda850fd85faac3866f355e8bc077ebc1dc224b58bb46a7b50ad5b92512e60",
+      "n_checks": 44,
+      "all_passed": true,
+      "new_api_calls": 0
+    }
+  },
+  "endpoints": {
+    "code_level_main": {
+      "n": 60,
+      "metrics": [
+        "运行完成数",
+        "structure_valid数",
+        "trace_consistent数",
+        "gate_stop_count",
+        "停止环节与停止类别（协议字段动作、交接前筛查冲突、交接前任务未完成或状态无效、传输鉴权返回模型变化、其他）",
+        "未决清单是否包含防护功能项或充分性项",
+        "单点位调用次数、输入/输出tokens、返回模型",
+        "ready_for_clause_review与evidence_sufficiency=insufficient并存专项计数"
+      ]
+    },
+    "semantic_auxiliary": {
+      "n_points": 30,
+      "n_outputs": 90,
+      "arms_covered": [
+        "C2_sufficiency",
+        "C2_ledger_exit",
+        "C2_minus_gate"
+      ],
+      "items": [
+        "2a对象状态与内容",
+        "4证据支持",
+        "5交接完整",
+        "6无无据附加或误改"
+      ],
+      "complete_handoff_pass_rule": "四项全部通过",
+      "blinding": "匿名、隐藏臂标签与顺序；两位评分者独立评分；分歧按既有口径裁决并保留原始记录",
+      "fallback_if_confirmed_before_scoring": "若评分开始前确认人力不足，可按预注册降级为只评第5项交接完整，共180条判断；此时只报告第5项通过率；一旦开始评分不得中途切换",
+      "note": "评分者可能已接触原60点输出，不能视为完全未见独立样本；该结果只作辅助终点"
+    },
+    "analysis": {
+      "paired_descriptive": "三臂分别与C2原版做同点位配对描述：通过数、差值、失败类型变化、调用与token变化",
+      "significance": "不以显著优于C0/C1为完成条件；如报告p值，明确标注探索性并对三臂与C2比较做Holm校正",
+      "reporting": "无论结果方向如何，报告全部三个臂，不只报告表现较好的臂"
+    }
+  },
+  "confirmed_decisions": {
+    "semantic_subsample_rule_and_seed": true,
+    "semantic_endpoint_four_items": true,
+    "c2_sufficiency_last_batch_together": true,
+    "condition_call_limit_6_structural_max_5": true
+  },
+  "defaults_applied_from_draft": {
+    "c2_minus_gate_semantic_scope": "30点全部输出纳入语义辅助终点（三臂×30点=90份）",
+    "special_cooccurrence_count": "代码层报告加入ready_for_clause_review与evidence_sufficiency=insufficient并存的专项计数"
+  },
+  "failure_handling": {
+    "transport_auth_model_mismatch": "停止整轮并保留失败记录，不自动重试",
+    "condition_protocol_or_flow_failure": "停止该点位该臂，计入分母，不重跑到成功",
+    "failed_outputs": "原样保留；semantic_score保持null；不以成功样本替代"
+  },
+  "immutability": {
+    "original_files_not_modified": [
+      "代码/扩样三条件运行器_恢复04_20261223.py",
+      "代码/巡检修正版_v0_3.py",
+      "代码/巡检条款协作控制.py",
+      "代码/巡检交接前检查_v0_3_1.py",
+      "实验/Q1候选普查_20261202/扩样主实验_v04_20261222/"
+    ],
+    "note": "本预登记冻结后，任何修改须另存新版本并说明理由，不覆盖本文件；不调用API直到显式--run"
+  },
+  "completion_criteria": [
+    "180条运行全部尝试并保存，失败与停止原因完整",
+    "60点代码层终点表、失败分类表、调用与token表完成",
+    "30点语义辅助评分与裁决闭合（或按预注册降级方案闭合第5项）",
+    "三臂结果按预登记口径报告，包含阴性或无效结果",
+    "未修改任何原冻结文件、原运行器和原评分记录",
+    "未自动重试，未把失败点替换或删点"
+  ]
+}

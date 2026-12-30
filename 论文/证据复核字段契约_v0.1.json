@@ -1,0 +1,87 @@
+{
+  "protocol_id": "traceable-review-fields-dev-0.1",
+  "status": "开发口径定义；尚未部署到API，尚未完成主实验预登记",
+  "task": "针对既有测点记录，在真实可查询图像与自动观察范围内，分别报告显示读数、测点对象候选、两图同实例支持状态，以及旧主张的有据处置，形成可追溯交接。",
+  "task_unit": "一条真实既有记录的复核事件；点位、测点及证据版本须明确",
+  "source_scope": {
+    "derived_by_program": true,
+    "fields": ["actually_supplied_image_ids", "input_modalities", "source_file", "source_sha256", "coordinate_system", "parent_transform", "source_family"],
+    "rule": "从实际请求和已登记图像元数据确定输入范围；字段名含IR不等于仅IR输入。模型引用哪些区域与模型实际收到哪些图分别记录。",
+    "same_source_rule": "原图与其裁片属于同一来源；可辅助定位，不增加独立采集。"
+  },
+  "decision_fields": {
+    "reading": {
+      "meaning": "图上红十字旁的显示字符及数值，不代表重新测量的真实物温",
+      "states": ["readable", "unreadable", "not_reviewed"],
+      "data_fields": ["value_celsius", "verbatim", "state", "record_refs", "region_refs"],
+      "rule": "只有readable可填有限数值；不能从色带或亮度补造数值。"
+    },
+    "point_object": {
+      "meaning": "测点所在图像区域中的对象候选与认识状态，可利用实际已收到的全部证据",
+      "states": ["identifiable", "tentative", "unresolved", "not_reviewed"],
+      "data_fields": ["candidate_names", "state", "basis", "record_refs", "region_refs"],
+      "rule": "状态是模型待核验主张。跨图未确认不擦掉有据候选；identifiable不自动成为评分真值，也不证明同实例。"
+    },
+    "cross_view": {
+      "meaning": "IR测点对象与RGB候选是否属于本次画面中的同一具体部件",
+      "states": ["supported", "uncertain", "not_visible", "not_reviewed"],
+      "data_fields": ["state", "landmark_links", "basis", "record_refs", "region_refs"],
+      "rule": "supported须有可核对的形态和周围关系，将测点连到具体候选并处理实际可见的替代解释；不要求全球唯一资产指纹，不以某一种细部为普遍必要条件。"
+    }
+  },
+  "claim_dispositions": {
+    "target_fields": ["record_id", "source_field_path"],
+    "actions": {
+      "retain": "保留目标主张及其当前适用范围，不自动提升为确认事实",
+      "qualify": "限定目标主张的范围，明确哪些内容保留、哪些未获支持",
+      "return": "依据可回查的来源、格式或内容问题退回目标主张，不能靠作者答案预标错误",
+      "hold": "当前材料不足以接受或否定目标主张，记录具体缺口"
+    },
+    "required_explanation_fields": ["criterion_ids", "basis", "record_refs", "region_refs"],
+    "rule": "对可审阅记录尽可能指到具体主张字段，不把整条记录的限定当成每个字段都错误；被程序隔离而正文不可见时可只处理记录整体。"
+  },
+  "state_changes": {
+    "derived_by_program": true,
+    "states": ["kept", "changed", "not_comparable"],
+    "required_fields": ["target_field", "before_source_path", "after_source_path", "before_value", "after_value", "comparison_scope"],
+    "rule": "只比较同一测点、同一含义且值可直接核对的字段。unresolved是认识状态，不是变化操作；名称同义或旧字段含义不明时不猜测语义变化。"
+  },
+  "unresolved_items": {
+    "required_fields": ["criterion_id", "affected_fields", "specific_gap", "why_it_matters", "record_refs", "region_refs"],
+    "rule": "说明缺口如何影响当前判断。不将RGB无红十字、框不完全相同、裁片非独立或亚像素精度单独当作停止条件。"
+  },
+  "reference_alignment": [
+    {
+      "existing_reference": "阶段1仅IR的读数、对象候选与把握、依据",
+      "use": "评价真正只接收IR的初始阶段；不能直接当联合IR+RGB阶段的仅IR性能参考"
+    },
+    {
+      "existing_reference": "阶段2读数、对象归属及名称、两图是否同一对象、参照和变化",
+      "use": "分别核对最终对象内容、跨图支持和新增线索；不把两列自动合成一个UNKNOWN"
+    },
+    {
+      "existing_reference": "原表没有记录模型逐主张处置是否合理",
+      "use": "参考冻结后，对匿名模型输出另作语义评分；不把它伪装成此前独立原图判断"
+    },
+    {
+      "existing_reference": "阶段2没有与新point_object.state严格一一对应的独立三态列",
+      "use": "该状态用于流程报告及有据性核验，不能据缺失标签自动计算三态准确率；不得从名称或文字自行补出参考状态"
+    }
+  ],
+  "legacy_policy": {
+    "old_raw_outputs_immutable": true,
+    "missing_new_fields_stay_null": true,
+    "global_UNKNOWN_not_automatically_cross_view_uncertain": true,
+    "hypotheses_not_automatically_point_object_identifiable": true,
+    "old_results_not_regraded_as_success": true,
+    "posthoc_projection_is_not_new_model_output": true
+  },
+  "evaluation_policy": {
+    "primary_metric": "完整交接是否通过，沿用既有六项语义检查；程序引用通过不等于完整交接通过",
+    "reasonable_uncertainty": "可以完整交接为有据待确认，但须与独立参考、可见证据及任务缺口一致",
+    "independent_reference_not_model_input": true,
+    "unscored_values": null,
+    "main_protocol_frozen": false,
+    "new_API_calls_for_this_definition": 0
+  }
+}

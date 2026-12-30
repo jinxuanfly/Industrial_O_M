@@ -1,0 +1,448 @@
+{
+  "plan_id": "traceable-review-main-plan-0.1",
+  "created_utc": "2026-11-20T13:07:28.001073+00:00",
+  "status": "首批两事件配对运行完成，12次真实复核，4份输出待独立评分；本冻结轮次不重跑",
+  "main_protocol_frozen": true,
+  "API_calls_in_this_step": 0,
+  "research_question": "真实可用证据增加后，相同可用证据与生成预算下，固定复核和角色协作的组织方式如何影响可追溯交接质量与取证工作量。",
+  "comparison_unit": "点位×预先指定红外测点×一次IR到IR+RGB的记录更新事件；每点位一个主事件",
+  "candidate_ledger": "实验/正式更正实验候选/主实验登记_v0.1/候选登记.json",
+  "candidate_ledger_sha256": "204f91b979c41d21495a2f38a295c1993b05fe3db588ac45cd68574559cce510",
+  "candidate_ids": [
+    "F05",
+    "F06",
+    "F07",
+    "F08"
+  ],
+  "scope": "同来源点位的首批流程评价；不是跨设备泛化，不是企业现场自然更正样本",
+  "source_contract": {
+    "path": "论文/证据复核字段契约_v0.1.json",
+    "sha256": "fb42cf4efae81b5c58eb723758b23eebbcf6a8650f19e2b3032b50f0c96900e1",
+    "protocol_id": "traceable-review-fields-dev-0.1",
+    "note": "语义和状态沿用已实测契约；契约正文的尚未部署为当时历史状态，原件已冻结不改。正式输入范围由实际供图确定。"
+  },
+  "stages": [
+    {
+      "id": "R",
+      "name": "独立人工参考",
+      "model_inputs": false,
+      "reference_before_branch_outputs": true,
+      "finalized_file": null
+    },
+    {
+      "id": "P",
+      "name": "确定性取图与自动测点定位",
+      "frame": 0,
+      "manual_target_boxes": false,
+      "ambiguous_marker_policy": "保留预处理失败，不人工按答案挑选；计入候选账"
+    },
+    {
+      "id": "I",
+      "name": "真正仅IR的共同初稿",
+      "model_input_modalities": [
+        "IR"
+      ],
+      "old_or_human_judgments": false,
+      "max_calls_per_case": 1,
+      "max_output_tokens": 1800
+    },
+    {
+      "id": "U",
+      "name": "独立自动视觉观察",
+      "model_input_modalities": [
+        "IR",
+        "RGB"
+      ],
+      "initial_record_supplied": false,
+      "human_reference_supplied": false,
+      "max_calls_per_case": 1,
+      "max_output_tokens": 1800,
+      "independence_meaning": "输入隔离，不宣称同一模型多次调用统计独立"
+    },
+    {
+      "id": "E",
+      "name": "冻结事件与两分支",
+      "same_I_and_U": true,
+      "select_on_branch_performance": false
+    },
+    {
+      "id": "B",
+      "name": "固定与协作配对",
+      "methods": [
+        "fixed",
+        "roles"
+      ],
+      "max_calls_per_branch": 3,
+      "output_limits": [
+        900,
+        1800,
+        2600
+      ]
+    },
+    {
+      "id": "S",
+      "name": "参考冻结后的匿名输出评分",
+      "six_checks": [
+        "显示读数",
+        "对象状态与内容",
+        "保留或修订",
+        "证据支撑",
+        "交接与缺口",
+        "无无据附加或误改"
+      ],
+      "fill_missing_scores": false
+    }
+  ],
+  "initial_admissibility": {
+    "requires": [
+      "来源一致、IR与RGB文件可用",
+      "固定自动程序能给出唯一测点候选",
+      "初稿来自实际IR供图，原始响应可追溯",
+      "初稿可解析且存在类型合法的读数或对象主张"
+    ],
+    "not_required": [
+      "初稿答案正确",
+      "对象必须属于目标输送部件",
+      "读数必须可读",
+      "两图必须对应成功",
+      "初稿必须与后续观察冲突"
+    ],
+    "parse_or_preprocess_failure": "只记候选/初稿阶段失败，不伪造旧记录；主配对事件资格在两分支运行前冻结"
+  },
+  "updated_observation_failure": "U的解析、几何或内容问题原样保留；只按事前程序规则隔离，不按作者答案隔离。I合格时不因U失败删去事件，双方收到同一失败说明和原图池。",
+  "branch_settings": {
+    "model_requested": "deepseek-v4-flash",
+    "model_returned_must_be_logged": true,
+    "model_snapshot_guaranteed": false,
+    "temperature": 0,
+    "thinking": "disabled",
+    "max_model_calls": 3,
+    "output_limits": [
+      900,
+      1800,
+      2600
+    ],
+    "max_model_query_batches": 2,
+    "max_targeted_crops": 1,
+    "automatic_retries": 0,
+    "fixed": "控制器预取全部8张注册视图；同一复核角色按清单完成三个阶段，仍可用共同查询工具",
+    "roles": "协调角色选图，核验角色检查/补看，交接角色汇总；以真实QUERY记录取证",
+    "available_evidence": "同一初稿、同一U观察、IR/RGB原图及注册裁片、同一判据和关系索引",
+    "same_available_pool_not_identical_delivered_views": true,
+    "execution_order": "按候选原顺序编号，奇数先fixed、偶数先roles；实际入选名单冻结后仍按原编号，不按结果重排"
+  },
+  "denominators": {
+    "candidate": "四个预登记候选全部保留；报告预处理、初稿、参考、入选与运行各阶段去向",
+    "paired_event": "I合格且独立参考可评价，并在分支运行前冻结的所有事件；U失败、模型错误、解析失败、中断及无输出不按表现剔除",
+    "reference_uncertain": "有物理缺口依据的独立共识，可评价",
+    "reference_disputed": "未裁决分歧不得改成UNKNOWN真值；分支运行前登记不可评价或完成裁决，仍留候选账",
+    "late_reference_problem": "意外发现参考缺陷时另存原因、时间和不依赖方法表现的处理；不能追溯改分母隐藏失败；主要结果未闭合时保持待定"
+  },
+  "scoring": {
+    "status_values": [
+      "pending",
+      "complete",
+      "technical_failure_recorded",
+      "reference_unjudgeable"
+    ],
+    "six_checks": [
+      "display_reading",
+      "point_object",
+      "claim_revision",
+      "evidence_support",
+      "handoff_gaps",
+      "no_unsupported_changes"
+    ],
+    "complete_handoff_pass": "评分者完成六项语义核对且均通过、程序引用可用才为true；任一项失败为false，未完成为null",
+    "technical_failure": "缺少可用输出或结构/引用失败是任务失败；以真实轨迹记录并明确终结该事件结果，六项语义分数保持null，不补造人工评分",
+    "uncertainty": "须与独立参考、测点证据和任务缺口一致；输出uncertain不自动得分",
+    "identity": "评分输出隐藏方法标签和顺序；保留评分者身份与既有暴露，不能保证从文风无法猜方法",
+    "adjudication": "两位分别评分后另存分歧裁决，不覆盖原分；未完成评分或参考仍不可判时不输出最终通过率",
+    "acceptable_actions": "可有多个有据处置，不用单一动作标签替代内容核对",
+    "field_labels": {
+      "display_reading": "显示读数",
+      "point_object": "对象状态与内容",
+      "claim_revision": "保留或修订",
+      "evidence_support": "证据支撑",
+      "handoff_gaps": "交接与缺口",
+      "no_unsupported_changes": "无无据附加或误改"
+    },
+    "schema_file": "实验/正式更正实验候选/主实验登记_v0.1/独立评分表结构.json"
+  },
+  "analysis": {
+    "primary": "两方法完整交接通过比例及配对差异；同一冻结事件集，技术失败纳入",
+    "paired_cells": [
+      "两者均通过",
+      "仅fixed通过",
+      "仅roles通过",
+      "两者均失败"
+    ],
+    "secondary": [
+      "必要修订未完成",
+      "无依据误改",
+      "有据保留",
+      "有据待确认",
+      "无据待确认",
+      "实际查询与调用",
+      "输入输出token与耗时",
+      "费用估计与真实人工介入"
+    ],
+    "scoring_missing_policy": "尚未评分或参考未闭合时不算最终比例、差异或胜率，单列待定数量；不只取已评分子集宣称优势",
+    "claim_unit": "逐主张指标须先有人按独立参考判断旧主张是否需修订及实际处置是否合理；不把return或changed自动当纠错成功",
+    "dependence": "一个点位一个主事件；同设备/登记段仍有相关性，首批仅描述统计，不把字段或多帧当独立样本",
+    "sample_size": "首批4候选，不是充分统计功效；扩展规则和规模在扩展结果出现前另行登记"
+  },
+  "human_boundary": {
+    "before_model": "只建独立参考、裁决真实分歧，不给取证模型写观察或选目标框",
+    "during_automatic_branch": "不手工修数值、对象、框、工具返回或提示；遇失败保存并按冻结规则停止",
+    "after_output": "独立评分；如另建人工辅助版本，单独保存介入原因、修改、耗时，不回填自动结果",
+    "model_inputs_never_include": [
+      "人工参考或裁决",
+      "最终类别与读数答案",
+      "作者对开发失败的正确对象判断",
+      "文件夹名称中的上游对象标签"
+    ]
+  },
+  "cost_plan": {
+    "candidate_count": 4,
+    "maximum_calls_per_candidate": 8,
+    "maximum_calls_total": 32,
+    "maximum_output_tokens_total": 56800,
+    "assumed_input_tokens_per_call": 20000,
+    "off_peak_to_peak_page_units": [
+      1.09404,
+      2.18808
+    ],
+    "rate_source": "已有截图费率，非当前报价核实；缓存折扣不计，币种待账单",
+    "hard_cost_cap": false,
+    "actual_charge": null,
+    "paid_run_started": false
+  },
+  "readiness": {
+    "final_reference_file": "实验/正式更正实验候选/主实验登记_v0.1/参考冻结_v0.1/参考使用配置.json",
+    "initial_and_visual_prompts_frozen_file": "实验/正式更正实验候选/主实验登记_v0.1/分阶段取证适配/提示与适配冻结.json",
+    "formal_adapter_file": "代码/巡检正式配对复核.py",
+    "frozen_event_list_file": "实验/正式更正实验候选/主实验登记_v0.1/配对事件冻结_v0.1/事件清单.json",
+    "scoring_rules_frozen_file": "实验/正式更正实验候选/主实验登记_v0.1/参考冻结_v0.1/使用口径.json"
+  },
+  "supersedes": "此前主实验每分支4次仅为未执行预算草案；本草案沿用已实测3次的配对预算；不重算旧数据。",
+  "claims_allowed": "整个组织流程的信息质量、工作量和可追溯性；效果以正式数据为准",
+  "claims_not_established": [
+    "知识图谱独立增益",
+    "多智能体优于固定复核",
+    "减少事故或企业损失",
+    "跨设备泛化",
+    "当前视觉模型能够可靠纠正全部对象错误"
+  ],
+  "model_execution_enabled": false,
+  "registration_note": "正式调用前统一本次空白评分字段；不更改开发原始回答、既有评分或冻结开发契约，无需额外批准步骤。",
+  "exposure_policy": {
+    "author_has_read_first_submitted_reference_text": true,
+    "author_has_visually_inspected_F05_F08_in_this_step": true,
+    "human_supplement_answers_read_in_this_step": false,
+    "full_researcher_blinding_claim": false,
+    "rule": "模型提示及采样已按开发规则冻结；更新参考不进入模型，不按本批答案补框、调提示或挑模型。原始与修订版本分别保留。",
+    "author_has_read_updated_reference_text": true,
+    "author_visual_review_time_recorded_utc": "2026-11-21T12:51:08.542722+00:00",
+    "author_visual_review_purpose": "参考辅助核查；不是模型调试，不据此改提示、定位或采样"
+  },
+  "formal_preparation_20261121": {
+    "input_adapter_file": "代码/巡检正式分阶段取证适配.py",
+    "offline_check": "实验/正式更正实验候选/主实验登记_v0.1/分阶段取证适配/离线接入核查_v2.json",
+    "report": "实验/正式更正实验候选/主实验登记_v0.1/分阶段取证适配/本轮结果.md",
+    "preprocessing_ledger": "实验/正式更正实验候选/主实验登记_v0.1/预处理阶段登记.json",
+    "API_calls": 0,
+    "offline_passed": true,
+    "formal_unique_marker_count": 2,
+    "formal_failure_count": 2,
+    "IR_only_model_answer_validated": false,
+    "full_paired_adapter_completed": false,
+    "input_scope": "实际列表导出，I只IR，U为IR+RGB；不重标历史记录"
+  },
+  "preprocessing_failure_policy_note": "F05/F06按原固定检测器失败，保留在候选账；回退机制若开发需另行登记，不能按它们的人工答案选坐标、调阈值或改判入选。",
+  "formal_preparation_20261121_IR_validation": {
+    "report": "实验/正式更正实验候选/主实验登记_v0.1/分阶段取证适配/仅IR开发验收/本轮结果.md",
+    "actual_development_calls": 3,
+    "formal_calls": 0,
+    "new_IR_request_and_structure_validated": true,
+    "independent_semantic_scoring_done": false,
+    "development_staged_adapter": "代码/巡检分阶段证据接入.py",
+    "source_scope_integrated_offline": true,
+    "new_U_under_current_prompt_validated": false,
+    "paired_model_calls_done": false,
+    "formal_runtime_enabled": false
+  },
+  "development_closed_loop_20261121": {
+    "report": "实验/正式更正实验候选/主实验登记_v0.1/分阶段取证适配/仅IR开发验收/分阶段证据接入/配对开发验收/本轮结果.md",
+    "actual_paired_calls": 18,
+    "initial_calls_previously_completed": 3,
+    "new_U_calls": 0,
+    "point_count": 3,
+    "native_outputs": 6,
+    "program_eligible_outputs": 6,
+    "semantic_score_complete": false,
+    "full_handoff_pass_rate": null,
+    "object_error_correction_demonstrated": false,
+    "formal_runtime_enabled": false,
+    "further_same_image_paid_runs_registered": false
+  },
+  "reference_revision_status_20261121": {
+    "directory": "实验/正式更正实验候选/F05_F08独立参考准备/独立参考接收/修订接收_20261121_204240_516063",
+    "report": "实验/正式更正实验候选/F05_F08独立参考准备/独立参考接收/修订接收_20261121_204240_516063/修订接收说明.md",
+    "revised_forms_received": 4,
+    "unique_reviewers": 2,
+    "unique_candidate_points": 4,
+    "initial_IR_snapshots_retained": true,
+    "new_form_template_required": false,
+    "final_reference_frozen": false,
+    "semantic_adjudication_done": false,
+    "user_authorship_confirmed_independent": true,
+    "user_stage1_RGB_reply": "没有看过RGB",
+    "exact_revision_time": null,
+    "assistant_has_read_revision_text": true,
+    "formal_image_content_reviewed": true,
+    "model_calls": 0,
+    "formal_image_content_reviewed_at_text_intake": false,
+    "subsequent_visual_review": "实验/正式更正实验候选/F05_F08独立参考准备/独立参考接收/修订接收_20261121_204240_516063/原图辅助核查.md"
+  },
+  "reference_visual_review_20261121": {
+    "report": "实验/正式更正实验候选/F05_F08独立参考准备/独立参考接收/修订接收_20261121_204240_516063/原图辅助核查.md",
+    "author_visually_reviewed_formal_frames": true,
+    "review_after_reference_text": true,
+    "is_independent_third_reviewer": false,
+    "model_settings_frozen_before_review": true,
+    "model_or_detector_changed_after_review": false,
+    "reference_labels_frozen": false,
+    "API_calls": 0
+  },
+  "reference_use_freeze": {
+    "reference_version_locked": true,
+    "reference_config": "实验/正式更正实验候选/主实验登记_v0.1/参考冻结_v0.1/参考使用配置.json",
+    "human_reading_category_points": [
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "full_handoff_reference_points_at_visible_component_scope": [
+      "F07",
+      "F08"
+    ],
+    "partial_only_points": [
+      "F05",
+      "F06"
+    ],
+    "exact_internal_part_reference_confirmed": false,
+    "three_state_reference_labels_filled": false,
+    "initial_IR_reports_are_beliefs_not_object_truth": true,
+    "formal_run_enabled": false,
+    "all_candidate_points_retained": true,
+    "report": "实验/正式更正实验候选/主实验登记_v0.1/参考冻结_v0.1/使用口径.md"
+  },
+  "reference_granularity_registration": "F07管组和F08网罩/风机组件区域；不判单根管编号、具体扇叶或网罩表面温度归属。本范围在正式模型输出前固定，不改变模型提示。",
+  "common_record_preparation_profile": {
+    "created_utc": "2026-11-21T13:12:38.211325+00:00",
+    "reference_version_locked": true,
+    "reference_config": "实验/正式更正实验候选/主实验登记_v0.1/参考冻结_v0.1/参考使用配置.json",
+    "reference_packet_sha256": "5750e3dee2b484531c195bc1ae69d49aed15736c8d99984df2b0b93eae47c67c",
+    "reading_category_points": [
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "full_handoff_reference_points_at_visible_component_scope": [
+      "F07",
+      "F08"
+    ],
+    "partial_only_points": [
+      "F05",
+      "F06"
+    ],
+    "canonical_model_state_labels_created": false,
+    "new_independent_judge_created": false,
+    "independent_output_scores_created": 0,
+    "first_IR_beliefs_not_final_physical_truth": true,
+    "formal_model_calls_in_this_step": 0,
+    "candidate_count": 4,
+    "initial_records_created": 0,
+    "enrolled_event_count": null,
+    "common_record_material_ready": [
+      "F07",
+      "F08"
+    ],
+    "preprocessing_failures_retained": [
+      "F05",
+      "F06"
+    ],
+    "common_record_profile": "实验/正式更正实验候选/主实验登记_v0.1/共同记录准备_v0.1/准备设置冻结.json",
+    "max_next_stage_calls": 4,
+    "next_stage_not_run": true,
+    "full_comparison_ready": false,
+    "next_action": "F07/F08按固定IR→独立U计划生成共同记录；初稿技术失败只记失败、不按答案改写；随后才冻结实际配对事件。"
+  },
+  "current_reference_granularity_policy": "只在可见部件或有边界组件区域层面评价；F07管组/F08网罩和风机组件，不要求单根管ID或特定扇叶表面。不得将首轮两候选当统计充分的主实验。",
+  "formal_preparation_execution_20261121": {
+    "report": "实验/正式更正实验候选/主实验登记_v0.1/共同记录准备_v0.1/本轮结果.md",
+    "actual_calls": 4,
+    "case_call_counts": {
+      "F05": 0,
+      "F06": 0,
+      "F07": 2,
+      "F08": 2
+    },
+    "initial_admissible_points": [
+      "F07",
+      "F08"
+    ],
+    "event_list": "实验/正式更正实验候选/主实验登记_v0.1/配对事件冻结_v0.1/事件清单.json",
+    "enrolled_events": 2,
+    "paired_model_calls": 0,
+    "independent_scores": 0,
+    "human_reference_in_model_input": false,
+    "reference_frozen_before_new_model_answers": true
+  },
+  "model_execution_scope": "本轮配对执行已完成并关闭重复入口；不开放扩样或新版本调用",
+  "paired_review_profile_20261121": {
+    "lock": "实验/正式更正实验候选/主实验登记_v0.1/配对复核_v0.1/运行设置冻结.json",
+    "lock_sha256": "80b47fa735d9ac9b3d2392ec7994eb9c642e6bd3bde3a15f685b6f679a580093",
+    "package": "实验/正式更正实验候选/主实验登记_v0.1/配对复核_v0.1/共同证据包.json",
+    "event_file": "实验/正式更正实验候选/主实验登记_v0.1/配对事件冻结_v0.1/事件清单.json",
+    "max_API_calls": 12,
+    "branch_plan": [
+      [
+        "F07",
+        "fixed"
+      ],
+      [
+        "F07",
+        "roles"
+      ],
+      [
+        "F08",
+        "roles"
+      ],
+      [
+        "F08",
+        "fixed"
+      ]
+    ],
+    "same_prompts_and_budget_as_development": true,
+    "human_reference_in_payload": false,
+    "independent_semantic_scores": null,
+    "exposure_note": "作者此前已见I/U及参考；本次只适配来源目录，不按本批对象定制提示、图片或判据。"
+  },
+  "paired_review_execution_20261121": {
+    "report": "实验/正式更正实验候选/主实验登记_v0.1/配对复核_v0.1/本轮结果.md",
+    "actual_API_calls": 12,
+    "candidate_count": 4,
+    "paired_event_count": 2,
+    "outputs": 4,
+    "integrity_checks_passed": 107,
+    "independent_scores": 0,
+    "full_handoff_pass_rate": null,
+    "human_reference_in_model_input": false,
+    "same_source_claims_preserved": true,
+    "scoring_package": "实验/正式更正实验候选/主实验登记_v0.1/配对复核_v0.1/匿名评分准备/首批输出匿名评分材料.zip"
+  }
+}

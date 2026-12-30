@@ -1,0 +1,234 @@
+{
+  "all_passed": true,
+  "n_checks": 44,
+  "new_API_calls": 0,
+  "checks": [
+    {
+      "name": "build_package:60点",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build_package:无人工参考",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared:60份ok",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared:未新增调用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2_sufficiency:合法计划通过",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "C2_sufficiency:缺项计划被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2_ledger_exit:合法计划通过",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "C2_ledger_exit:缺项计划被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C2_minus_gate:合法计划通过",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "C2_minus_gate:缺项计划被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:最后一批缺充分性被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:充分性不在最后一批被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LedgerExit:screening混批被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Gate:合法计划通过",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Gate:空批次被拒绝",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:充分→ready",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:不足→insufficient",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:缺充分性→None",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LedgerExit:防护未证实不影响筛查",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "判据卡:基础四项与C2一致",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "判据卡:Sufficiency仅追加R01_E",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "判据卡:LedgerExit仅追加R01_P",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency计划Schema:末批示例含充分性与筛查",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency分派:上下文含R01_E",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency分派:摘要已更新",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency:retain被拒绝",
+      "passed": true,
+      "detail": [
+        "任务层证据充分性没有共同来源，禁止retain"
+      ]
+    },
+    {
+      "name": "Sufficiency:qualify通过",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "LedgerExit:protective retain通过",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Sufficiency台账:筛查=insufficient",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency台账:充分性入未决",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency预检:通过",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency评价:结构与轨迹通过",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Sufficiency预检:冲突被拒绝",
+      "passed": true,
+      "detail": "交接前停止：筛查结论与已声明前提矛盾；保留原话，须另行明确核验，不自动改答案"
+    },
+    {
+      "name": "LedgerExit台账:筛查仍ready",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LedgerExit台账:防护入未决",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LedgerExit评价:通过",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "LedgerExit评价:漏未决被拒绝",
+      "passed": true,
+      "detail": [
+        "未决任务被遗漏"
+      ]
+    },
+    {
+      "name": "Gate:结构可有效但轨迹不一致",
+      "passed": true,
+      "detail": [
+        "上游任务未完成，不补造结论",
+        "筛查门槛与声明不一致"
+      ]
+    },
+    {
+      "name": "LedgerExit共同引用:含protective_function",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sufficiency共同引用:不含evidence_sufficiency",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "分类:筛查冲突",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "分类:任务未完成",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "分类:协议动作",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "分类:正文格式",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}
